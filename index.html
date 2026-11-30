@@ -3,115 +3,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TROQUE: nome da sua página -->
   <title>Início | Zona Norte em Alerta</title>
+  <meta name="description" content="Projeto escolar contra os alagamentos na Zona Norte de Natal: mapa colaborativo, campanha e robô coletor.">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <!-- CRIE: css/sua-pagina.css só se precisar de estilos próprios -->
-  <!-- <link rel="stylesheet" href="css/sua-pagina.css"> -->
+  <link rel="stylesheet" href="assets/css/index.css">
 </head>
 <body>
 
-  <!-- ===== MENU (não mexa; só mude qual link tem class="ativo") ===== -->
+  <!-- ===== MENU ===== -->
   <nav class="menu" id="menu">
     <span class="menu-marca">Zona Norte em Alerta</span>
     <button class="menu-botao" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <div class="menu-links" id="menu-links">
-    <a href="index.html" class="ativo">Início</a>
-    <a href="problema.html">Problemas</a>
-    <a href="solucoes.html">Soluções</a>
-    <a href="mapa.html">Mapa</a>
-    <a href="robo-coletor.html">Robô Coletor</a>
-    <a href="campanha.html">Campanha</a>
-    <a href="equipe.html">Equipe</a>
+      <a href="index.html" class="ativo">Início</a>
+      <a href="problema.html">Problemas</a>
+      <a href="solucoes.html">Soluções</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="robo-coletor.html">Robô Coletor</a>
+      <a href="campanha.html">Campanha</a>
+      <a href="equipe.html">Equipe</a>
     </div>
   </nav>
 
-  <!-- ===== BANNER (TROQUE título, frase, emblema e botão) ===== -->
+  <!-- ===== BANNER ===== -->
   <header class="banner">
     <div class="container banner-card">
       <div>
-        <h1><span>Início</span></h1>
-        <p>Uma frase curta explicando do que trata esta página.</p>
-        <a href="#secao-1" class="botao">Saiba mais</a>
+        <h1>Zona Norte <span>em Alerta</span></h1>
+        <p>Quando a chuva chega, a rua vira rio. Unimos Informática e Comércio para mapear os pontos de alagamento, conscientizar a comunidade e propor soluções reais.</p>
+        <a href="mapa.html" class="botao">Registrar um alagamento</a>
+        <a href="#jornada" class="botao contorno">Conheça o projeto</a>
       </div>
-      <!-- Troque o emoji por <img src="img/sua-pagina/emblema.png" alt="Emblema"> -->
-      <div class="emblema">⚠️</div>
+      <!-- Troque por <img src="assets/img/index/emblema.png" alt="Emblema do projeto"> -->
+      <div class="emblema">🌧️</div>
     </div>
   </header>
 
-  <!-- ===== FAIXA DE ALERTA (TROQUE o texto) ===== -->
-  <div class="faixa">🌧️ Mensagem curta de alerta ou destaque desta página</div>
+  <div class="faixa">⚠️ Lixo na rua entope bueiros — e bueiro entupido é alagamento na certa.</div>
 
   <main>
-    <!-- ===== SEÇÃO 1 — escura ===== -->
-    <section class="secao escura" id="secao-1">
-      <div class="container">
-        <h2>Título da Seção 1</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
-        <p class="destaque">Uma frase importante em destaque.</p>
-      </div>
-    </section>
 
-    <!-- ===== SEÇÃO 2 — clara, com cards ===== -->
-    <section class="secao clara">
+    <!-- ===== 1. NOSSA JORNADA (fotos com destaque ao passar o mouse) ===== -->
+    <section class="secao escura" id="jornada">
       <div class="container">
-        <h2>Título da Seção 2</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <div class="card">
-            <span class="etiqueta vermelha">ETIQUETA</span>
-            <h3>Card 1</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta amarela">ETIQUETA</span>
-            <h3>Card 2</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta verde">ETIQUETA</span>
-            <h3>Card 3</h3>
-            <p>Texto curto do card.</p>
-          </div>
+        <div class="titulo-centro">
+          <h2>Nossa Jornada</h2>
+          <div class="risquinho"><i></i><i></i></div>
+          <p class="subtitulo">Registros das reuniões, visitas e etapas do projeto. Passe o mouse sobre as fotos.</p>
+        </div>
+        <!-- COMO TROCAR A FOTO: apague <div class="foto-vazia">...</div>
+             e coloque <img src="assets/img/index/reuniao1.jpg" alt="Descrição da foto">
+             tabindex="0" deixa o card abrir também pelo teclado (tecla Tab). -->
+        <div class="jornada">
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 1</div>
+            <span class="data">AGO 2026</span>
+            <figcaption><strong>Primeira reunião</strong>Junção das guildas e escolha do tema.</figcaption>
+          </figure>
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 2</div>
+            <span class="data">SET 2026</span>
+            <figcaption><strong>Visita aos bairros</strong>Fotos dos pontos que alagam na Zona Norte.</figcaption>
+          </figure>
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 3</div>
+            <span class="data">SET 2026</span>
+            <figcaption><strong>Pesquisa com moradores</strong>Ouvimos quem sofre com a chuva todo ano.</figcaption>
+          </figure>
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 4</div>
+            <span class="data">OUT 2026</span>
+            <figcaption><strong>Montagem do robô</strong>Primeiros testes do protótipo coletor.</figcaption>
+          </figure>
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 5</div>
+            <span class="data">OUT 2026</span>
+            <figcaption><strong>Criação do site</strong>Divisão das páginas entre as integrantes.</figcaption>
+          </figure>
+          <figure class="jornada-card" tabindex="0">
+            <div class="foto-vazia">📷 foto 6</div>
+            <span class="data">NOV 2026</span>
+            <figcaption><strong>Campanha no comércio</strong>Cartazes nas lojas parceiras do bairro.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ===== SEÇÃO 3 — escura, com imagens ===== -->
+    <!-- ===== 2. O QUE É (cards de acesso, estilo da referência) ===== -->
     <section class="secao escura">
       <div class="container">
-        <h2>Título da Seção 3</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <!-- Troque o div.foto-vazia por: <img src="img/sua-pagina/foto1.jpg" alt="Descrição da foto"> -->
-          <figure class="card foto"><div class="foto-vazia">foto 1</div><figcaption>Legenda da foto 1</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 2</div><figcaption>Legenda da foto 2</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 3</div><figcaption>Sempre escreva o alt descrevendo a imagem.</figcaption></figure>
+        <div class="titulo-centro">
+          <h2>Explore o projeto</h2>
+          <div class="risquinho"><i></i><i></i></div>
+          <p class="subtitulo">Por onde começar? Cada página aprofunda uma parte do nosso trabalho.</p>
+        </div>
+        <div class="acesso">
+          <div class="card">
+            <div class="icone">🔍</div>
+            <h3>O que é o Zona Norte em Alerta?</h3>
+            <p>Um projeto integrador das turmas de Informática e Comércio (2º ano) sobre os alagamentos que atingem nossos bairros.</p>
+            <a href="problema.html">Entender o problema →</a>
+          </div>
+          <div class="card">
+            <div class="icone">🗺️</div>
+            <h3>Mapa Colaborativo</h3>
+            <p>Veja onde a água acumula e registre você mesmo um ponto de alagamento com foto e descrição.</p>
+            <a href="mapa.html">Acessar mapa →</a>
+          </div>
+          <div class="card">
+            <div class="icone">🤖</div>
+            <h3>Robô Coletor</h3>
+            <p>Nosso protótipo que recolhe resíduos antes que eles cheguem aos bueiros.</p>
+            <a href="robo-coletor.html">Conhecer o robô →</a>
+          </div>
+          <div class="card">
+            <div class="icone">💡</div>
+            <h3>Soluções</h3>
+            <p>O que cabe ao Estado, ao comércio e à população para reduzir os alagamentos.</p>
+            <a href="solucoes.html">Ver soluções →</a>
+          </div>
+          <div class="card">
+            <div class="icone">📢</div>
+            <h3>Campanha</h3>
+            <p>Cartazes, ações e parcerias com o comércio local para espalhar a mensagem.</p>
+            <a href="campanha.html">Ver campanha →</a>
+          </div>
+          <div class="card">
+            <div class="icone">👥</div>
+            <h3>Equipe</h3>
+            <p>Conheça as guildas Geo-Lufa e Distrito Titã, que fazem este projeto acontecer.</p>
+            <a href="equipe.html">Quem somos →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SEÇÃO 4 — clara, com fontes ===== -->
+    <!-- ===== 3. NÚMEROS (seção clara) — TROQUE pelos dados reais da pesquisa ===== -->
     <section class="secao clara">
       <div class="container">
-        <h2>Título da Seção 4</h2>
-        <p class="subtitulo">Conclusão e fontes</p>
-        <p>Texto de fechamento da página.</p>
-        <ul class="fontes">
-          <li>Fonte 1: nome do site ou livro, ano.</li>
-          <li>Fonte 2: nome do site ou livro, ano.</li>
-        </ul>
+        <div class="titulo-centro">
+          <h2>O problema em números</h2>
+          <div class="risquinho"><i></i><i></i></div>
+          <p class="subtitulo">Valores de exemplo — substituam pelos dados da pesquisa de vocês, citando a fonte.</p>
+        </div>
+        <div class="numeros">
+          <div class="card"><strong>00</strong><span>pontos de alagamento mapeados</span></div>
+          <div class="card"><strong>00</strong><span>moradores entrevistados</span></div>
+          <div class="card"><strong>00%</strong><span>já tiveram prejuízo com a chuva</span></div>
+          <div class="card"><strong>00</strong><span>comércios parceiros</span></div>
+        </div>
       </div>
     </section>
-    <!-- Para mais seções: copie um bloco <section> e alterne "escura" e "clara" -->
+
+    <!-- ===== 4. COMO FUNCIONA A ALIANÇA ===== -->
+    <section class="secao escura">
+      <div class="container">
+        <div class="titulo-centro">
+          <h2>Como funciona a Aliança?</h2>
+          <div class="risquinho"><i></i><i></i></div>
+          <p class="subtitulo">Duas turmas, um objetivo: a <b>tecnologia</b> mostra onde está o problema e o <b>comércio</b> leva a solução até a comunidade.</p>
+        </div>
+        <div class="alianca">
+          <!-- Troque por <img src="assets/img/index/alianca.png" alt="Ilustração da aliança"> -->
+          <div class="ilustracao">🤝</div>
+          <div class="passos">
+            <div class="passo"><b>1</b><div><h3>Morador registra</h3><p>Marca no mapa onde a rua alagou, com foto.</p></div></div>
+            <div class="passo"><b>2</b><div><h3>Nós analisamos</h3><p>Os registros mostram as áreas mais críticas.</p></div></div>
+            <div class="passo"><b>3</b><div><h3>Comércio mobiliza</h3><p>Lojas parceiras divulgam a campanha.</p></div></div>
+            <div class="passo"><b>4</b><div><h3>Bairro age</h3><p>Menos lixo na rua e cobrança ao poder público.</p></div></div>
+          </div>
+        </div>
+        <div class="guildas">
+          <div class="card guilda">
+            <span class="etiqueta">INFORMÁTICA</span>
+            <h3>Geo-Lufa</h3>
+            <p>Site, mapa colaborativo e banco de dados.</p>
+          </div>
+          <div class="mais">+</div>
+          <div class="card guilda">
+            <span class="etiqueta amarela">COMÉRCIO</span>
+            <h3>Distrito Titã</h3>
+            <p>Campanha, parcerias e contato com a comunidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. DIRETRIZES DO MAPA ===== -->
+    <section class="secao escura">
+      <div class="container">
+        <div class="titulo-centro">
+          <h2>Diretrizes de uso do mapa</h2>
+          <div class="risquinho"><i></i><i></i></div>
+        </div>
+        <div class="regras">
+          <ul class="sim">
+            <li>✅ <b>Permitido:</b> registrar alagamentos que você viu, com foto real.</li>
+            <li>✅ <b>Permitido:</b> informar a rua ou ponto de referência.</li>
+          </ul>
+          <ul class="nao">
+            <li>🚫 <b>Proibido:</b> enviar registros falsos ou fotos de outros lugares.</li>
+            <li>🚫 <b>Proibido:</b> publicar rostos, placas de carro ou dados pessoais.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. CHAMADA FINAL ===== -->
+    <section class="secao escura">
+      <div class="container">
+        <div class="chamada">
+          <h2>Viu a rua alagar? Avise a gente.</h2>
+          <p>Cada registro ajuda a mostrar onde a Zona Norte mais precisa de atenção.</p>
+          <div class="botoes">
+            <a href="mapa.html" class="botao">Registrar no mapa</a>
+            <a href="campanha.html" class="botao contorno">Apoiar a campanha</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ===== RODAPÉ (não mexa) ===== -->
-  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta</footer>
+  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta · IFRN · Projeto com fins educacionais</footer>
 
-  <!-- ===== BOTÕES FLUTUANTES (não mexa) ===== -->
   <div class="flutuantes" id="flutuantes">
     <button id="btn-acess" class="acess-abrir" aria-label="Abrir acessibilidade" aria-expanded="false">♿</button>
     <button id="btn-contraste" title="Alto contraste" aria-label="Alto contraste">🌓</button>

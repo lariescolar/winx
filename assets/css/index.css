@@ -1,0 +1,71 @@
+/* ===== ESTILOS SÓ DA PÁGINA INICIAL (Larissa) ===== */
+.titulo-centro{text-align:center}
+.titulo-centro h2{color:var(--texto)}
+.secao.clara .titulo-centro h2{color:#1b1b1b}
+.risquinho{display:flex;gap:6px;justify-content:center;margin:8px 0 18px}
+.risquinho i{width:30px;height:4px;border-radius:4px;background:var(--laranja)}
+.risquinho i+i{background:var(--laranja-claro)}
+.titulo-centro .subtitulo{max-width:620px;margin:0 auto 34px}
+
+/* --- NOSSA JORNADA: foto em destaque + descrição no canto inferior esquerdo --- */
+.jornada{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.jornada-card{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--card);border:1px solid #ffffff12;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.jornada-card img,.jornada-card .foto-vazia{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;transition:transform .5s,filter .5s;filter:grayscale(35%) brightness(.8)}
+.jornada-card figcaption{position:absolute;left:0;bottom:0;max-width:85%;padding:14px 16px;margin:12px;border-radius:12px;background:#0d0f14e6;border-left:3px solid var(--laranja);font-size:13px;color:var(--texto);opacity:0;transform:translateY(12px);transition:.35s}
+.jornada-card figcaption strong{display:block;color:var(--laranja-claro);font-size:14px}
+.jornada-card .data{position:absolute;top:12px;left:12px;background:var(--laranja);color:#111;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
+.jornada-card:hover,.jornada-card:focus-within,.jornada-card:focus{transform:scale(1.04);z-index:2;box-shadow:0 14px 40px #ff7a1a40;border-color:var(--laranja);outline:none}
+.jornada-card:hover img,.jornada-card:hover .foto-vazia,.jornada-card:focus img,.jornada-card:focus .foto-vazia{transform:scale(1.08);filter:none}
+.jornada-card:hover figcaption,.jornada-card:focus figcaption{opacity:1;transform:none}
+/* No celular não existe "passar o mouse": a descrição fica sempre visível */
+@media (hover:none){.jornada-card figcaption{opacity:1;transform:none}.jornada-card img{filter:none}}
+
+/* --- CARDS DE ACESSO (estilo da 1ª referência) --- */
+.acesso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.acesso .card{padding:28px;transition:.3s}
+.acesso .card:hover{transform:translateY(-6px);border-color:#ff7a1a66;box-shadow:0 12px 30px #0008}
+.icone{width:58px;height:58px;border-radius:14px;background:#ff7a1a1a;display:grid;place-items:center;font-size:28px;margin-bottom:18px}
+.acesso h3{font-size:20px}
+.acesso a{display:inline-block;margin-top:12px;color:var(--laranja);font-weight:700;text-decoration:none;font-size:14px}
+.acesso a:hover{text-decoration:underline}
+
+/* --- COMO FUNCIONA A ALIANÇA --- */
+.alianca{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:900px;margin:auto}
+.ilustracao{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,#2a3040,#3a2a20);display:grid;place-items:center;font-size:80px}
+.ilustracao img{width:100%;height:100%;object-fit:contain}
+.passos{display:flex;flex-direction:column;gap:12px}
+.passo{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border:1px solid #ffffff15;border-radius:14px;padding:14px 16px}
+.passo b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--laranja);color:#111;display:grid;place-items:center}
+.passo h3{font-size:15px;color:var(--laranja-claro)}
+.passo p{font-size:13px;color:var(--cinza);margin:0}
+.guildas{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;max-width:900px;margin:40px auto 0}
+.guilda{text-align:center;padding:24px}
+.guilda .etiqueta{margin-bottom:6px}
+.mais{font-size:34px;color:var(--laranja);font-weight:800;text-align:center}
+
+/* --- NÚMEROS --- */
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.numeros .card{background:#fff;color:#222;border-color:#0001}
+.numeros strong{display:block;font-size:38px;color:#d35f00;line-height:1.1}
+.numeros span{font-size:13px;color:#555}
+
+/* --- DIRETRIZES --- */
+.regras{max-width:640px;margin:auto;display:grid;gap:14px}
+.regras ul{list-style:none;border-radius:14px;padding:18px 22px;display:grid;gap:8px;font-size:14px}
+.regras .nao{background:#e5484d18;border:1px solid #e5484d55}
+.regras .sim{background:#2ecc7114;border:1px solid #2ecc7150}
+.regras .nao b{color:#ff8a8d}.regras .sim b{color:#6ee7a0}
+
+/* --- CHAMADA FINAL --- */
+.chamada{text-align:center;background:linear-gradient(135deg,#ff7a1a26,#ff7a1a08);border:1px solid #ff7a1a55;border-radius:22px;padding:44px 24px}
+.chamada h2{color:var(--texto)}
+.chamada .botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+body.contraste .jornada-card figcaption,body.contraste .passo,body.contraste .numeros .card{background:#000;color:#fff;border:2px solid #fff}
+
+@media (max-width:768px){
+  .alianca,.guildas{grid-template-columns:1fr}
+  .numeros{grid-template-columns:1fr 1fr}
+  .numeros strong{font-size:30px}
+  .chamada .botoes .botao{width:100%}
+}
