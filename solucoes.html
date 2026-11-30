@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TROQUE: nome da sua página -->
+  <title>Soluções | Zona Norte em Alerta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- CRIE: css/sua-pagina.css só se precisar de estilos próprios -->
+  <!-- <link rel="stylesheet" href="css/sua-pagina.css"> -->
+</head>
+<body>
+
+  <!-- ===== MENU (não mexa; só mude qual link tem class="ativo") ===== -->
+  <nav class="menu" id="menu">
+    <span class="menu-marca">Zona Norte em Alerta</span>
+    <button class="menu-botao" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <div class="menu-links" id="menu-links">
+    <a href="index.html">Início</a>
+    <a href="problema.html">Problemas</a>
+    <a href="solucoes.html" class="ativo">Soluções</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="robo-coletor.html">Robô Coletor</a>
+    <a href="campanha.html">Campanha</a>
+    <a href="equipe.html">Equipe</a>
+    </div>
+  </nav>
+
+  <!-- ===== BANNER (TROQUE título, frase, emblema e botão) ===== -->
+  <header class="banner">
+    <div class="container banner-card">
+      <div>
+        <h1><span>Soluções</span></h1>
+        <p>Uma frase curta explicando do que trata esta página.</p>
+        <a href="#secao-1" class="botao">Saiba mais</a>
+      </div>
+      <!-- Troque o emoji por <img src="img/sua-pagina/emblema.png" alt="Emblema"> -->
+      <div class="emblema">⚠️</div>
+    </div>
+  </header>
+
+  <!-- ===== FAIXA DE ALERTA (TROQUE o texto) ===== -->
+  <div class="faixa">🌧️ Mensagem curta de alerta ou destaque desta página</div>
+
+  <main>
+    <!-- ===== SEÇÃO 1 — escura ===== -->
+    <section class="secao escura" id="secao-1">
+      <div class="container">
+        <h2>Título da Seção 1</h2>
+        <p class="subtitulo">Subtítulo curto da seção</p>
+        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
+        <p class="destaque">Uma frase importante em destaque.</p>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO 2 — clara, com cards ===== -->
+    <section class="secao clara">
+      <div class="container">
+        <h2>Título da Seção 2</h2>
+        <p class="subtitulo">Subtítulo curto da seção</p>
+        <div class="grade">
+          <div class="card">
+            <span class="etiqueta vermelha">ETIQUETA</span>
+            <h3>Card 1</h3>
+            <p>Texto curto do card.</p>
+          </div>
+          <div class="card">
+            <span class="etiqueta amarela">ETIQUETA</span>
+            <h3>Card 2</h3>
+            <p>Texto curto do card.</p>
+          </div>
+          <div class="card">
+            <span class="etiqueta verde">ETIQUETA</span>
+            <h3>Card 3</h3>
+            <p>Texto curto do card.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO 3 — escura, com imagens ===== -->
+    <section class="secao escura">
+      <div class="container">
+        <h2>Título da Seção 3</h2>
+        <p class="subtitulo">Subtítulo curto da seção</p>
+        <div class="grade">
+          <!-- Troque o div.foto-vazia por: <img src="img/sua-pagina/foto1.jpg" alt="Descrição da foto"> -->
+          <figure class="card foto"><div class="foto-vazia">foto 1</div><figcaption>Legenda da foto 1</figcaption></figure>
+          <figure class="card foto"><div class="foto-vazia">foto 2</div><figcaption>Legenda da foto 2</figcaption></figure>
+          <figure class="card foto"><div class="foto-vazia">foto 3</div><figcaption>Sempre escreva o alt descrevendo a imagem.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO 4 — clara, com fontes ===== -->
+    <section class="secao clara">
+      <div class="container">
+        <h2>Título da Seção 4</h2>
+        <p class="subtitulo">Conclusão e fontes</p>
+        <p>Texto de fechamento da página.</p>
+        <ul class="fontes">
+          <li>Fonte 1: nome do site ou livro, ano.</li>
+          <li>Fonte 2: nome do site ou livro, ano.</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Para mais seções: copie um bloco <section> e alterne "escura" e "clara" -->
+  </main>
+
+  <!-- ===== RODAPÉ (não mexa) ===== -->
+  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta</footer>
+
+  <!-- ===== BOTÕES FLUTUANTES (não mexa) ===== -->
+  <div class="flutuantes" id="flutuantes">
+    <button id="btn-acess" class="acess-abrir" aria-label="Abrir acessibilidade" aria-expanded="false">♿</button>
+    <button id="btn-contraste" title="Alto contraste" aria-label="Alto contraste">🌓</button>
+    <button id="btn-mais" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
+    <button id="btn-menos" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
+    <button id="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+  </div>
+
+  <script src="assets/js/acessibilidade.js"></script>
+</body>
+</html>

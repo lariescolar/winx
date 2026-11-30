@@ -1,0 +1,115 @@
+/* ===== ESTILO COMUM — Zona Norte em Alerta =====
+   Só a Larissa altera este arquivo. Estilos de uma página vão em css/<pagina>.css */
+:root{
+  --fundo:#0d0f14; --card:#161a22; --card2:#1e2330;
+  --laranja:#ff7a1a; --laranja-claro:#ffb347;
+  --texto:#f2f2f2; --cinza:#9aa3b2; --claro:#f4f4f6;
+  --vermelho:#e5484d; --amarelo:#f5c518; --verde:#2ecc71;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--fundo) radial-gradient(#ffffff10 1px,transparent 1px) 0 0/40px 40px;color:var(--texto);line-height:1.6}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:auto;padding:0 24px}
+
+/* MENU em pílula */
+.menu{position:sticky;top:16px;z-index:10;margin:16px auto 0;width:max-content;max-width:95%;background:#fff;border-radius:40px;padding:10px 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;box-shadow:0 8px 24px #0006}
+.menu a{color:#222;text-decoration:none;font-weight:600;font-size:14px}
+.menu a:hover,.menu a.ativo{color:var(--laranja)}
+
+/* BANNER */
+.banner{margin-top:-30px;padding:80px 0 60px;background:linear-gradient(135deg,#1a1d26,#2a1608);border-bottom:3px solid var(--laranja)}
+.banner-card{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,#ff7a1a22,#ff7a1a08);border:1px solid #ff7a1a44;border-radius:22px;padding:40px}
+.banner h1{font-size:44px;line-height:1.1;font-weight:800}
+.banner h1 span{color:var(--laranja)}
+.banner p{color:var(--cinza);margin:14px 0 24px}
+.emblema{width:190px;height:190px;margin:auto;border-radius:50%;background:radial-gradient(circle,var(--laranja),#7a2a00);display:grid;place-items:center;font-size:76px;box-shadow:0 0 60px #ff7a1a66}
+.emblema img{width:80%;height:80%;object-fit:contain}
+
+/* BOTÕES */
+.botao{display:inline-block;padding:12px 24px;border-radius:30px;font-weight:600;font-size:14px;text-decoration:none;background:var(--laranja);color:#111;transition:.2s}
+.botao:hover{transform:translateY(-2px);box-shadow:0 6px 18px #ff7a1a55}
+.botao.contorno{background:none;border:2px solid var(--laranja);color:var(--laranja)}
+
+/* FAIXA DE ALERTA */
+.faixa{background:var(--laranja);color:#111;font-weight:600;text-align:center;padding:10px 16px;font-size:14px}
+
+/* SEÇÕES ALTERNADAS */
+.secao{padding:70px 0}
+.secao.escura{background:transparent}
+.secao.clara{background:var(--claro);color:#222}
+.secao h2{font-size:30px;color:var(--laranja);margin-bottom:6px}
+.secao.clara h2{color:#d35f00}
+.secao .subtitulo{color:var(--cinza);margin-bottom:30px}
+.secao.clara .subtitulo{color:#666}
+.secao p{margin-bottom:14px}
+.destaque{border-left:4px solid var(--laranja);background:#ff7a1a14;padding:16px 20px;border-radius:8px;font-style:italic}
+
+/* CARDS */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);color:var(--texto);border-radius:16px;padding:22px;border:1px solid #ffffff12}
+.card h3{color:var(--laranja-claro);font-size:17px;margin-bottom:6px}
+.card p{color:var(--cinza);font-size:14px}
+.etiqueta{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:800;color:#111;background:var(--laranja);margin-bottom:10px}
+.etiqueta.vermelha{background:var(--vermelho)}.etiqueta.amarela{background:var(--amarelo)}.etiqueta.verde{background:var(--verde)}
+
+/* FONTES, RODAPÉ E FLUTUANTES */
+.fontes{font-size:13px;color:var(--cinza)}.fontes li{margin-left:18px}
+.rodape{text-align:center;color:var(--cinza);font-size:13px;padding:30px;border-top:1px solid #ffffff15}
+.flutuantes{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:10}
+.flutuantes button{width:46px;height:46px;border:none;border-radius:50%;background:var(--laranja);color:#111;font-weight:800;cursor:pointer}
+
+/* ALTO CONTRASTE */
+body.contraste{background:#000;color:#fff}
+body.contraste .secao.clara{background:#000;color:#fff}
+body.contraste .card{background:#000;border:2px solid #fff}
+
+/* CELULAR */
+@media (max-width:768px){
+  .banner-card{grid-template-columns:1fr;text-align:center;padding:28px}
+  .banner h1{font-size:32px}
+  .emblema{width:130px;height:130px;font-size:52px}
+  .menu{border-radius:20px;padding:10px 16px;gap:6px 14px}
+}
+
+/* ===== CELULAR E TABLET ===== */
+.menu-links{display:contents}
+.menu-marca,.menu-botao,.flutuantes .acess-abrir{display:none}
+.grade{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.foto{padding:0;overflow:hidden}
+.foto img,.foto-vazia{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto-vazia{display:grid;place-items:center;background:linear-gradient(135deg,#2a3040,#3a2a20);color:var(--cinza)}
+.foto figcaption{padding:12px 16px;font-size:13px;color:var(--cinza)}
+.menu a,.flutuantes button,.botao{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.menu a{min-height:auto}
+
+/* Tablet */
+@media (max-width:1024px){
+  .banner h1{font-size:36px}
+  .banner-card{padding:30px}
+  .secao{padding:56px 0}
+  /* acessibilidade recolhida num único botão (celular e tablet) */
+  .flutuantes .acess-abrir{display:inline-flex}
+  .flutuantes button:not(.acess-abrir){display:none}
+  .flutuantes.aberto button{display:inline-flex}
+}
+/* Celular e tablet em pé: menu vira botão ☰ */
+@media (max-width:860px){
+  .menu{width:calc(100% - 24px);max-width:none;border-radius:20px;padding:8px 8px 8px 18px;justify-content:space-between;align-items:center;gap:0}
+  .menu-marca{display:block;font-weight:800;color:var(--laranja);font-size:15px}
+  .menu-botao{display:block;width:44px;height:44px;border:none;border-radius:50%;background:var(--laranja);color:#111;font-size:20px;cursor:pointer}
+  .menu-links{display:none;width:100%;flex-direction:column;padding:8px 10px 6px 0}
+  .menu.aberto .menu-links{display:flex}
+  .menu-links a{padding:12px 4px;border-top:1px solid #eee;font-size:16px}
+  .banner{padding-top:70px}
+}
+@media (max-width:768px){
+  .banner-card{grid-template-columns:1fr;text-align:center}
+  .emblema{order:-1}
+  .botao{width:100%;margin-bottom:8px}
+  .secao{padding:44px 0}
+  .secao h2{font-size:24px}
+  .container{padding:0 16px}
+  .flutuantes{right:12px;bottom:12px}
+}
+@media (max-width:400px){.banner h1{font-size:28px}.menu-marca{font-size:13px}}
