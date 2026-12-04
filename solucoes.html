@@ -1,125 +1,135 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="desagua">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TROQUE: nome da sua página -->
-  <title>Soluções | Zona Norte em Alerta</title>
+  <title>Soluções | Deságua ZN</title>
+  <meta name="description" content="Soluções para os alagamentos na Zona Norte de Natal: o que cabe ao Estado, à população e ao projeto.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- CRIE: css/sua-pagina.css só se precisar de estilos próprios -->
-  <!-- <link rel="stylesheet" href="css/sua-pagina.css"> -->
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
 </head>
-<body>
+<body class="min-h-screen">
 
-  <!-- ===== MENU (não mexa; só mude qual link tem class="ativo") ===== -->
-  <nav class="menu" id="menu">
-    <span class="menu-marca">Zona Norte em Alerta</span>
-    <button class="menu-botao" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <div class="menu-links" id="menu-links">
-    <a href="index.html">Início</a>
-    <a href="problema.html">Problemas</a>
-    <a href="solucoes.html" class="ativo">Soluções</a>
-    <a href="mapa.html">Mapa</a>
-    <a href="robo-coletor.html">Robô Coletor</a>
-    <a href="campanha.html">Campanha</a>
-    <a href="equipe.html">Equipe</a>
-    </div>
-  </nav>
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
 
-  <!-- ===== BANNER (TROQUE título, frase, emblema e botão) ===== -->
-  <header class="banner">
-    <div class="container banner-card">
-      <div>
-        <h1><span>Soluções</span></h1>
-        <p>Uma frase curta explicando do que trata esta página.</p>
-        <a href="#secao-1" class="botao">Saiba mais</a>
+  <site-navbar ativo="solucoes"></site-navbar>
+
+  <page-hero titulo="Soluções" destaque="Compartilhadas">
+    <p>Cada parte tem um papel: o Estado cuida da infraestrutura, a população colabora no dia a dia e o projeto informa, organiza dados e demonstra inovação.</p>
+    <a href="#abas" class="btn btn-primary">Explorar as soluções</a>
+  </page-hero>
+
+  <faixa-alerta>🤝 A população colabora, mas não é responsável por falhas de infraestrutura nem pela falta de serviços públicos.</faixa-alerta>
+
+  <main id="conteudo">
+    <secao id="abas" titulo="Quem faz o quê?" subtitulo="Escolha uma categoria para ver as propostas.">
+      <div role="tablist" class="tabs tabs-box mx-auto mb-8 w-fit max-w-full flex-wrap justify-center">
+        <button v-for="(c, k) in categorias" :key="k" type="button" role="tab" class="tab h-auto min-h-10 whitespace-normal font-semibold"
+                :class="{ 'tab-active': aba === k }" :aria-selected="aba === k" @click="aba = k">{{ c.icone }} {{ c.nome }}</button>
       </div>
-      <!-- Troque o emoji por <img src="img/sua-pagina/emblema.png" alt="Emblema"> -->
-      <div class="emblema">⚠️</div>
-    </div>
-  </header>
-
-  <!-- ===== FAIXA DE ALERTA (TROQUE o texto) ===== -->
-  <div class="faixa">🌧️ Mensagem curta de alerta ou destaque desta página</div>
-
-  <main>
-    <!-- ===== SEÇÃO 1 — escura ===== -->
-    <section class="secao escura" id="secao-1">
-      <div class="container">
-        <h2>Título da Seção 1</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
-        <p class="destaque">Uma frase importante em destaque.</p>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 2 — clara, com cards ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 2</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <div class="card">
-            <span class="etiqueta vermelha">ETIQUETA</span>
-            <h3>Card 1</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta amarela">ETIQUETA</span>
-            <h3>Card 2</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta verde">ETIQUETA</span>
-            <h3>Card 3</h3>
-            <p>Texto curto do card.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 3 — escura, com imagens ===== -->
-    <section class="secao escura">
-      <div class="container">
-        <h2>Título da Seção 3</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <!-- Troque o div.foto-vazia por: <img src="img/sua-pagina/foto1.jpg" alt="Descrição da foto"> -->
-          <figure class="card foto"><div class="foto-vazia">foto 1</div><figcaption>Legenda da foto 1</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 2</div><figcaption>Legenda da foto 2</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 3</div><figcaption>Sempre escreva o alt descrevendo a imagem.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 4 — clara, com fontes ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 4</h2>
-        <p class="subtitulo">Conclusão e fontes</p>
-        <p>Texto de fechamento da página.</p>
-        <ul class="fontes">
-          <li>Fonte 1: nome do site ou livro, ano.</li>
-          <li>Fonte 2: nome do site ou livro, ano.</li>
+      <div class="mx-auto max-w-4xl" role="tabpanel">
+        <p class="mb-6 rounded-box border-l-4 border-secondary bg-base-200 p-4 texto-suave">{{ categorias[aba].intro }}</p>
+        <ul class="grid gap-3 md:grid-cols-2">
+          <li v-for="item in categorias[aba].itens" :key="item" class="flex gap-3 rounded-box border border-base-300 bg-base-100 p-4 text-sm">
+            <span class="text-secondary" aria-hidden="true">✔</span><span>{{ item }}</span>
+          </li>
         </ul>
       </div>
-    </section>
-    <!-- Para mais seções: copie um bloco <section> e alterne "escura" e "clara" -->
+    </secao>
+
+    <secao alt titulo="As três categorias, lado a lado">
+      <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+        <table class="table table-zebra">
+          <thead><tr><th>Categoria</th><th>Responsabilidade principal</th><th>Exemplos de ações</th></tr></thead>
+          <tbody>
+            <tr v-for="c in categorias" :key="c.nome">
+              <th>{{ c.icone }} {{ c.nome }}</th><td>{{ c.resp }}</td><td>{{ c.exemplos }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </secao>
+
+    <secao titulo="Conheça as ações do projeto">
+      <div class="grid gap-5 md:grid-cols-3">
+        <a href="mapa.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">🗺️</span><h3 class="card-title text-primary">Site e mapa</h3><p class="texto-suave text-sm">Registro colaborativo de ocorrências.</p></div></a>
+        <a href="campanha.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">📢</span><h3 class="card-title text-primary">Campanha</h3><p class="texto-suave text-sm">Marketing social com o comércio local.</p></div></a>
+        <a href="robo-coletor.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">🤖</span><h3 class="card-title text-primary">Robô coletor</h3><p class="texto-suave text-sm">Protótipo demonstrativo de robótica e sustentabilidade.</p></div></a>
+      </div>
+    </secao>
   </main>
 
-  <!-- ===== RODAPÉ (não mexa) ===== -->
-  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta</footer>
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
 
-  <!-- ===== BOTÕES FLUTUANTES (não mexa) ===== -->
-  <div class="flutuantes" id="flutuantes">
-    <button id="btn-acess" class="acess-abrir" aria-label="Abrir acessibilidade" aria-expanded="false">♿</button>
-    <button id="btn-contraste" title="Alto contraste" aria-label="Alto contraste">🌓</button>
-    <button id="btn-mais" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
-    <button id="btn-menos" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
-    <button id="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
-  </div>
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
 
-  <script src="assets/js/acessibilidade.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+criarApp({
+  data() {
+    return {
+      aba: "estatal",
+      categorias: {
+        estatal: {
+          icone: "🏛️", nome: "Estado",
+          resp: "Planejar, executar, fiscalizar e manter infraestrutura e serviços.",
+          exemplos: "Drenagem, lagoas, manutenção viária, coleta de resíduos, fiscalização e transparência.",
+          intro: "Compete ao poder público planejar, executar, fiscalizar e manter os serviços urbanos. Estas são recomendações a encaminhar aos órgãos competentes — não tarefas que o grupo possa executar.",
+          itens: [
+            "Ampliar inspeção, limpeza e manutenção preventiva de galerias, bocas de lobo e canais, com cronogramas públicos.",
+            "Avaliar tecnicamente a capacidade e as condições das lagoas de captação, com desobstrução ou recuperação quando necessário.",
+            "Executar obras de drenagem a partir de estudos técnicos de cada bacia e dos pontos críticos.",
+            "Implantar infraestrutura verde (jardins de chuva, áreas permeáveis, pavimentos drenantes) quando tecnicamente adequada.",
+            "Reparar buracos, crateras, erosões e pavimentos danificados pelas chuvas.",
+            "Reforçar a coleta, a fiscalização do descarte irregular e os ecopontos.",
+            "Divulgar obras, ocorrências e providências, com canais acessíveis de solicitação e acompanhamento.",
+          ],
+        },
+        civil: {
+          icone: "🏘️", nome: "População",
+          resp: "Adotar práticas responsáveis e participar da conservação e da comunicação.",
+          exemplos: "Descarte correto, cuidado com espaços privados, comunicação de problemas, participação comunitária.",
+          intro: "A participação da sociedade civil complementa a atuação estatal, sem substituir o dever do poder público de oferecer infraestrutura e serviços adequados.",
+          itens: [
+            "Descartar resíduos nos locais e horários corretos, sem abandonar lixo, entulho ou óleo nas ruas e terrenos.",
+            "Manter calçadas e áreas privadas limpas, sem direcionar resíduos nem obstruir a drenagem.",
+            "Não abrir nem desobstruir estruturas de drenagem por conta própria, e não entrar em áreas alagadas.",
+            "Comunicar aos canais oficiais bueiros obstruídos, alagamentos, crateras e erosões.",
+            "Participar de reuniões, consultas públicas e iniciativas comunitárias, com informações verificáveis.",
+            "Apoiar campanhas educativas e orientar familiares, vizinhos e comerciantes.",
+            "Em chuva forte, evitar atravessar áreas alagadas e seguir as orientações dos órgãos de emergência.",
+          ],
+        },
+        projeto: {
+          icone: "💻", nome: "Projeto",
+          resp: "Informar, conscientizar, organizar dados e demonstrar inovação.",
+          exemplos: "Campanha de marketing social, site, mapa colaborativo e robô coletor demonstrativo.",
+          intro: "O projeto é educativo, informativo e demonstrativo. Suas ações não substituem serviços públicos de drenagem, fiscalização ou limpeza urbana.",
+          itens: [
+            "Campanha de marketing social para moradores e comerciantes, com linguagem acessível e identidade própria.",
+            "Selo voluntário “Comércio parceiro” para estabelecimentos que apoiem a divulgação e a boa gestão de resíduos.",
+            "Site responsivo com conteúdo educativo e propostas de solução.",
+            "Mapa colaborativo para moradores registrarem alagamentos e outros problemas ligados às chuvas.",
+            "Relatórios periódicos por categoria e bairro, sem dados pessoais, para órgãos públicos e associações.",
+            "Protótipo de embarcação coletora de resíduos flutuantes, testado só em ambiente controlado.",
+          ],
+        },
+      },
+    };
+  },
+}).mount("#app");
+</script>
 </body>
 </html>

@@ -1,125 +1,113 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="desagua">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TROQUE: nome da sua página -->
-  <title>Campanha | Zona Norte em Alerta</title>
+  <title>Campanha | Deságua ZN</title>
+  <meta name="description" content="Campanha de marketing social sobre descarte correto de resíduos e prevenção de transtornos causados pelas chuvas.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- CRIE: css/sua-pagina.css só se precisar de estilos próprios -->
-  <!-- <link rel="stylesheet" href="css/sua-pagina.css"> -->
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
 </head>
-<body>
+<body class="min-h-screen">
 
-  <!-- ===== MENU (não mexa; só mude qual link tem class="ativo") ===== -->
-  <nav class="menu" id="menu">
-    <span class="menu-marca">Zona Norte em Alerta</span>
-    <button class="menu-botao" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <div class="menu-links" id="menu-links">
-    <a href="index.html">Início</a>
-    <a href="problema.html">Problemas</a>
-    <a href="solucoes.html">Soluções</a>
-    <a href="mapa.html">Mapa</a>
-    <a href="robo-coletor.html">Robô Coletor</a>
-    <a href="campanha.html" class="ativo">Campanha</a>
-    <a href="equipe.html">Equipe</a>
-    </div>
-  </nav>
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
 
-  <!-- ===== BANNER (TROQUE título, frase, emblema e botão) ===== -->
-  <header class="banner">
-    <div class="container banner-card">
-      <div>
-        <h1><span>Campanha</span></h1>
-        <p>Uma frase curta explicando do que trata esta página.</p>
-        <a href="#secao-1" class="botao">Saiba mais</a>
+  <site-navbar ativo="campanha"></site-navbar>
+
+  <page-hero titulo="Campanha" destaque="de Conscientização">
+    <p>Marketing social para moradores e comerciantes da Zona Norte: descarte correto, comunicação de problemas e cuidado durante as chuvas.</p>
+    <a href="#acoes" class="btn btn-primary">Ver as ações</a>
+  </page-hero>
+
+  <faixa-alerta>♻️ Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.</faixa-alerta>
+
+  <main id="conteudo">
+    <secao id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="a in acoes" :key="a.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ a.icone }}</span>
+            <h3 class="card-title text-primary">{{ a.nome }}</h3>
+            <p class="texto-suave text-sm">{{ a.texto }}</p>
+          </div>
+        </article>
       </div>
-      <!-- Troque o emoji por <img src="img/sua-pagina/emblema.png" alt="Emblema"> -->
-      <div class="emblema">⚠️</div>
-    </div>
-  </header>
+    </secao>
 
-  <!-- ===== FAIXA DE ALERTA (TROQUE o texto) ===== -->
-  <div class="faixa">🌧️ Mensagem curta de alerta ou destaque desta página</div>
-
-  <main>
-    <!-- ===== SEÇÃO 1 — escura ===== -->
-    <section class="secao escura" id="secao-1">
-      <div class="container">
-        <h2>Título da Seção 1</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
-        <p class="destaque">Uma frase importante em destaque.</p>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 2 — clara, com cards ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 2</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <div class="card">
-            <span class="etiqueta vermelha">ETIQUETA</span>
-            <h3>Card 1</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta amarela">ETIQUETA</span>
-            <h3>Card 2</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta verde">ETIQUETA</span>
-            <h3>Card 3</h3>
-            <p>Texto curto do card.</p>
-          </div>
+    <secao alt titulo="Selo “Comércio parceiro”" subtitulo="Voluntário, para quem apoia a divulgação e a boa gestão de resíduos.">
+      <div class="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[auto_1fr]">
+        <div class="mx-auto grid size-40 place-items-center rounded-full border-8 border-secondary bg-base-100 text-center text-sm font-extrabold text-primary shadow-xl">
+          <span>COMÉRCIO<br>PARCEIRO<br>♻️</span>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 3 — escura, com imagens ===== -->
-    <section class="secao escura">
-      <div class="container">
-        <h2>Título da Seção 3</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <!-- Troque o div.foto-vazia por: <img src="img/sua-pagina/foto1.jpg" alt="Descrição da foto"> -->
-          <figure class="card foto"><div class="foto-vazia">foto 1</div><figcaption>Legenda da foto 1</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 2</div><figcaption>Legenda da foto 2</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 3</div><figcaption>Sempre escreva o alt descrevendo a imagem.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO 4 — clara, com fontes ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 4</h2>
-        <p class="subtitulo">Conclusão e fontes</p>
-        <p>Texto de fechamento da página.</p>
-        <ul class="fontes">
-          <li>Fonte 1: nome do site ou livro, ano.</li>
-          <li>Fonte 2: nome do site ou livro, ano.</li>
+        <ul class="space-y-3">
+          <li v-for="c in criterios" :key="c" class="flex gap-3 rounded-box border border-base-300 bg-base-100 p-4 text-sm"><span class="text-secondary" aria-hidden="true">✔</span><span>{{ c }}</span></li>
         </ul>
       </div>
-    </section>
-    <!-- Para mais seções: copie um bloco <section> e alterne "escura" e "clara" -->
+      <p class="mt-6 text-center text-xs texto-suave">Critérios de exemplo — o grupo de Comércio define as regras finais do selo.</p>
+    </secao>
+
+    <secao titulo="Mensagens-chave">
+      <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
+        <div v-for="m in mensagens" :key="m.titulo" class="rounded-box border border-secondary bg-base-200 p-5 text-center">
+          <h3 class="font-extrabold text-primary">{{ m.titulo }}</h3>
+          <p class="mt-1 text-sm texto-suave">{{ m.texto }}</p>
+        </div>
+      </div>
+    </secao>
+
+    <secao alt titulo="Materiais" subtitulo="Cartazes, panfletos e vídeos entram aqui conforme ficarem prontos.">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Troque a div por <img src="assets/img/campanha/cartaz1.png" alt="Descrição do cartaz"> -->
+        <figure v-for="n in 3" :key="n" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+          <div class="banner-agua grid aspect-[4/3] place-items-center texto-suave">🖼️ material {{ n }}</div>
+          <figcaption class="p-3 text-sm texto-suave">Legenda do material {{ n }}</figcaption>
+        </figure>
+      </div>
+    </secao>
   </main>
 
-  <!-- ===== RODAPÉ (não mexa) ===== -->
-  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta</footer>
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
 
-  <!-- ===== BOTÕES FLUTUANTES (não mexa) ===== -->
-  <div class="flutuantes" id="flutuantes">
-    <button id="btn-acess" class="acess-abrir" aria-label="Abrir acessibilidade" aria-expanded="false">♿</button>
-    <button id="btn-contraste" title="Alto contraste" aria-label="Alto contraste">🌓</button>
-    <button id="btn-mais" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
-    <button id="btn-menos" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
-    <button id="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
-  </div>
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
 
-  <script src="assets/js/acessibilidade.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+criarApp({
+  data() {
+    return {
+      acoes: [
+        { icone: "🪧", nome: "Cartazes e panfletos", texto: "Material simples para colar e distribuir nas lojas, escolas e associações." },
+        { icone: "🎬", nome: "Vídeos curtos", texto: "Conteúdo rápido para redes sociais, mostrando o caminho do lixo até o bueiro." },
+        { icone: "📱", nome: "Redes sociais", texto: "Publicações com linguagem acessível e a identidade visual do projeto." },
+        { icone: "🔳", nome: "QR Codes", texto: "Levam direto ao site e ao mapa colaborativo para registrar ocorrências." },
+        { icone: "🏪", nome: "Visitas ao comércio", texto: "Conversa com comerciantes parceiros sobre divulgação e descarte correto." },
+        { icone: "🏫", nome: "Escolas e associações", texto: "Mobilização de quem já tem contato com a comunidade para espalhar os materiais." },
+      ],
+      criterios: [
+        "Divulgar os materiais da campanha no estabelecimento.",
+        "Adotar boas práticas de gestão e descarte de resíduos.",
+        "Orientar clientes sobre descarte correto e canais para comunicar problemas.",
+      ],
+      mensagens: [
+        { titulo: "Descarte certo", texto: "Lixo no lugar e no horário certos." },
+        { titulo: "Avise quem pode resolver", texto: "Comunique bueiros entupidos e alagamentos aos canais oficiais." },
+        { titulo: "Cuide-se na chuva", texto: "Não atravesse áreas alagadas." },
+      ],
+    };
+  },
+}).mount("#app");
+</script>
 </body>
 </html>

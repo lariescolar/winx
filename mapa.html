@@ -1,125 +1,273 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="desagua">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TROQUE: nome da sua página -->
-  <title>Mapa | Zona Norte em Alerta</title>
+  <title>Mapa | Deságua ZN</title>
+  <meta name="description" content="Mapa colaborativo para registrar alagamentos, bueiros obstruídos, crateras e erosões na Zona Norte de Natal.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- CRIE: css/sua-pagina.css só se precisar de estilos próprios -->
-  <!-- <link rel="stylesheet" href="css/sua-pagina.css"> -->
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <style>.leaflet-container img{max-width:none!important}</style>
 </head>
-<body>
+<body class="min-h-screen">
 
-  <!-- ===== MENU (não mexa; só mude qual link tem class="ativo") ===== -->
-  <nav class="menu" id="menu">
-    <span class="menu-marca">Zona Norte em Alerta</span>
-    <button class="menu-botao" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <div class="menu-links" id="menu-links">
-    <a href="index.html">Início</a>
-    <a href="problema.html">Problemas</a>
-    <a href="solucoes.html">Soluções</a>
-    <a href="mapa.html" class="ativo">Mapa</a>
-    <a href="robo-coletor.html">Robô Coletor</a>
-    <a href="campanha.html">Campanha</a>
-    <a href="equipe.html">Equipe</a>
-    </div>
-  </nav>
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
 
-  <!-- ===== BANNER (TROQUE título, frase, emblema e botão) ===== -->
-  <header class="banner">
-    <div class="container banner-card">
-      <div>
-        <h1><span>Mapa</span></h1>
-        <p>Uma frase curta explicando do que trata esta página.</p>
-        <a href="#secao-1" class="botao">Saiba mais</a>
-      </div>
-      <!-- Troque o emoji por <img src="img/sua-pagina/emblema.png" alt="Emblema"> -->
-      <div class="emblema">⚠️</div>
-    </div>
-  </header>
+  <site-navbar ativo="mapa"></site-navbar>
 
-  <!-- ===== FAIXA DE ALERTA (TROQUE o texto) ===== -->
-  <div class="faixa">🌧️ Mensagem curta de alerta ou destaque desta página</div>
+  <page-hero titulo="Mapa" destaque="Colaborativo">
+    <p>Clique no mapa onde a água acumulou, descreva o problema e envie. Seus registros ajudam a mostrar onde a Zona Norte mais precisa de atenção.</p>
+    <a href="#registrar" class="btn btn-primary">Registrar uma ocorrência</a>
+  </page-hero>
 
-  <main>
-    <!-- ===== SEÇÃO 1 — escura ===== -->
-    <section class="secao escura" id="secao-1">
-      <div class="container">
-        <h2>Título da Seção 1</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
-        <p class="destaque">Uma frase importante em destaque.</p>
-      </div>
-    </section>
+  <faixa-alerta>🚨 Este mapa não é canal de emergência. Em perigo: Bombeiros 193 · Defesa Civil 199.</faixa-alerta>
 
-    <!-- ===== SEÇÃO 2 — clara, com cards ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 2</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <div class="card">
-            <span class="etiqueta vermelha">ETIQUETA</span>
-            <h3>Card 1</h3>
-            <p>Texto curto do card.</p>
+  <main id="conteudo">
+    <secao id="registrar" titulo="Registrar e ver ocorrências" subtitulo="Passo 1: clique no mapa. Passo 2: preencha o formulário. Passo 3: envie.">
+      <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+
+        <!-- MAPA -->
+        <div class="isolate">
+          <div ref="mapa" class="h-[420px] w-full rounded-box border border-base-300" role="application" aria-label="Mapa da Zona Norte de Natal. Clique para marcar a posição da ocorrência."></div>
+          <div v-if="!leafletOk" role="alert" class="alert alert-warning mt-3 text-sm">O mapa não carregou (verifique a internet). Você ainda pode usar o formulário e a lista ao lado.</div>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            <span v-for="c in categorias" :key="c.id" class="badge badge-outline gap-1"><i class="inline-block size-2.5 rounded-full" :style="{ background: c.cor }"></i>{{ c.nome }}</span>
           </div>
-          <div class="card">
-            <span class="etiqueta amarela">ETIQUETA</span>
-            <h3>Card 2</h3>
-            <p>Texto curto do card.</p>
-          </div>
-          <div class="card">
-            <span class="etiqueta verde">ETIQUETA</span>
-            <h3>Card 3</h3>
-            <p>Texto curto do card.</p>
+        </div>
+
+        <!-- FORMULÁRIO (sem <form>: os eventos são tratados pelo Vue) -->
+        <div class="card border border-base-300 bg-base-200">
+          <div class="card-body gap-3">
+            <h3 class="card-title text-primary">Nova ocorrência</h3>
+
+            <label class="flex w-full flex-col gap-1">
+              <span class="text-sm font-semibold">Categoria</span>
+              <select v-model="form.categoria" class="select w-full">
+                <option value="" disabled>Escolha…</option>
+                <option v-for="c in categorias" :key="c.id" :value="c.id">{{ c.nome }}</option>
+              </select>
+            </label>
+
+            <label class="flex w-full flex-col gap-1">
+              <span class="text-sm font-semibold">Bairro</span>
+              <select v-model="form.bairro" class="select w-full">
+                <option value="" disabled>Escolha…</option>
+                <option v-for="b in bairros" :key="b" :value="b">{{ b }}</option>
+                <option value="Outro / não sei">Outro / não sei</option>
+              </select>
+            </label>
+
+            <label class="flex w-full flex-col gap-1">
+              <span class="text-sm font-semibold">Rua ou ponto de referência</span>
+              <input v-model.trim="form.referencia" type="text" maxlength="120" class="input w-full" placeholder="Ex.: em frente à escola">
+            </label>
+
+            <label class="flex w-full flex-col gap-1">
+              <span class="text-sm font-semibold">Descrição ({{ form.descricao.length }}/300)</span>
+              <textarea v-model.trim="form.descricao" maxlength="300" rows="3" class="textarea w-full" placeholder="O que você viu? Desde quando?"></textarea>
+            </label>
+
+            <p class="text-sm" :class="form.lat ? 'text-secondary font-semibold' : 'texto-suave'">
+              📍 {{ form.lat ? 'Posição marcada: ' + form.lat.toFixed(5) + ', ' + form.lng.toFixed(5) : 'Clique no mapa para marcar a posição.' }}
+            </p>
+
+            <label class="label cursor-pointer items-start justify-start gap-3 text-xs">
+              <input v-model="form.aceite" type="checkbox" class="checkbox checkbox-primary checkbox-sm mt-0.5">
+              <span>Não incluí rostos, placas de veículos nem dados pessoais, e entendo que o registro é colaborativo e <b>não é confirmado automaticamente</b>. (LGPD: os dados ficam só neste navegador na versão de demonstração.)</span>
+            </label>
+
+            <div v-if="erro" role="alert" class="alert alert-error alert-soft text-sm">{{ erro }}</div>
+            <div v-if="sucesso" role="status" class="alert alert-success alert-soft text-sm">{{ sucesso }}</div>
+
+            <button type="button" class="btn btn-primary" @click="enviar">Enviar registro</button>
           </div>
         </div>
       </div>
-    </section>
+    </secao>
 
-    <!-- ===== SEÇÃO 3 — escura, com imagens ===== -->
-    <section class="secao escura">
-      <div class="container">
-        <h2>Título da Seção 3</h2>
-        <p class="subtitulo">Subtítulo curto da seção</p>
-        <div class="grade">
-          <!-- Troque o div.foto-vazia por: <img src="img/sua-pagina/foto1.jpg" alt="Descrição da foto"> -->
-          <figure class="card foto"><div class="foto-vazia">foto 1</div><figcaption>Legenda da foto 1</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 2</div><figcaption>Legenda da foto 2</figcaption></figure>
-          <figure class="card foto"><div class="foto-vazia">foto 3</div><figcaption>Sempre escreva o alt descrevendo a imagem.</figcaption></figure>
-        </div>
+    <secao alt titulo="Ocorrências registradas" subtitulo="Os registros abaixo ficam salvos neste navegador (versão de demonstração).">
+      <div class="mb-6 grid gap-3 sm:grid-cols-3">
+        <div class="stat rounded-box border border-base-300 bg-base-100"><div class="stat-title">Registros</div><div class="stat-value text-primary">{{ registros.length }}</div></div>
+        <div class="stat rounded-box border border-base-300 bg-base-100"><div class="stat-title">Categoria mais comum</div><div class="stat-value text-2xl text-primary">{{ topCategoria }}</div></div>
+        <div class="stat rounded-box border border-base-300 bg-base-100"><div class="stat-title">Bairro com mais registros</div><div class="stat-value text-2xl text-primary">{{ topBairro }}</div></div>
       </div>
-    </section>
 
-    <!-- ===== SEÇÃO 4 — clara, com fontes ===== -->
-    <section class="secao clara">
-      <div class="container">
-        <h2>Título da Seção 4</h2>
-        <p class="subtitulo">Conclusão e fontes</p>
-        <p>Texto de fechamento da página.</p>
-        <ul class="fontes">
-          <li>Fonte 1: nome do site ou livro, ano.</li>
-          <li>Fonte 2: nome do site ou livro, ano.</li>
-        </ul>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <label class="flex items-center gap-2 text-sm font-semibold">Filtrar:
+          <select v-model="filtro" class="select select-sm">
+            <option value="">Todas as categorias</option>
+            <option v-for="c in categorias" :key="c.id" :value="c.id">{{ c.nome }}</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm text-error" :disabled="!registros.length" @click="limpar">Apagar todos os registros de teste</button>
       </div>
-    </section>
-    <!-- Para mais seções: copie um bloco <section> e alterne "escura" e "clara" -->
+
+      <p v-if="!filtrados.length" class="rounded-box border border-dashed border-base-300 p-8 text-center texto-suave">Nenhuma ocorrência ainda. Seja o primeiro a registrar!</p>
+      <ul v-else class="grid gap-4 md:grid-cols-2">
+        <li v-for="r in filtrados" :key="r.id" class="card border border-base-300 bg-base-100">
+          <div class="card-body gap-2 p-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge-primary font-bold">{{ nomeCategoria(r.categoria) }}</span>
+              <span class="badge badge-ghost">{{ r.bairro }}</span>
+              <span class="badge badge-warning badge-soft">colaborativo · {{ r.status }}</span>
+            </div>
+            <p class="text-sm">{{ r.descricao }}</p>
+            <p v-if="r.referencia" class="text-xs texto-suave">Referência: {{ r.referencia }}</p>
+            <div class="mt-1 flex items-center justify-between text-xs texto-suave">
+              <time :datetime="r.data">{{ formatarData(r.data) }}</time>
+              <span class="flex gap-3">
+                <button type="button" class="link link-primary" @click="irPara(r)">Ver no mapa</button>
+                <button type="button" class="link text-error" @click="remover(r.id)">Remover</button>
+              </span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </secao>
+
+    <secao titulo="Como cada registro é tratado" subtitulo="Fluxo previsto no projeto para dar transparência ao acompanhamento.">
+      <ul class="steps steps-vertical mx-auto w-full max-w-md">
+        <li v-for="(s, i) in statusFluxo" :key="s" class="step" :class="i === 0 ? 'step-primary' : ''">{{ s }}</li>
+      </ul>
+      <p class="mx-auto mt-8 max-w-2xl text-center text-sm texto-suave">Nesta versão todo registro entra como “recebido”. A moderação, a mudança de status e o envio aos órgãos competentes dependem de um banco de dados online, que é o próximo passo do projeto.</p>
+    </secao>
   </main>
 
-  <!-- ===== RODAPÉ (não mexa) ===== -->
-  <footer class="rodape">© 2026 Geo-Lufa & Distrito Titã — Zona Norte em Alerta</footer>
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
 
-  <!-- ===== BOTÕES FLUTUANTES (não mexa) ===== -->
-  <div class="flutuantes" id="flutuantes">
-    <button id="btn-acess" class="acess-abrir" aria-label="Abrir acessibilidade" aria-expanded="false">♿</button>
-    <button id="btn-contraste" title="Alto contraste" aria-label="Alto contraste">🌓</button>
-    <button id="btn-mais" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
-    <button id="btn-menos" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
-    <button id="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
-  </div>
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
 
-  <script src="assets/js/acessibilidade.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Nomes diferentes dos do app.js (que já usa LINKS, prefs, ref, etc.)
+const CHAVE_REGISTROS = "zn-registros-v1";
+const CATEGORIAS = [
+  { id: "alagamento", nome: "Alagamento",                    cor: "#0b4f96" },
+  { id: "bueiro",     nome: "Bueiro obstruído",              cor: "#e08a00" },
+  { id: "cratera",    nome: "Cratera ou buraco",             cor: "#c0262c" },
+  { id: "erosao",     nome: "Erosão",                        cor: "#8a5a2b" },
+  { id: "lagoa",      nome: "Problema em lagoa de captação", cor: "#0a7f7c" },
+];
+// Confirmem a lista de bairros com a pesquisa de campo
+const BAIRROS_ZN = ["Igapó", "Lagoa Azul", "Nossa Senhora da Apresentação", "Pajuçara", "Potengi", "Redinha", "Salinas", "Santa Catarina"];
+
+// O Leaflet (mapa) fica fora do Vue de propósito: o Vue não precisa "vigiar" objetos do mapa.
+let mapaLeaflet = null, camadaPontos = null, pontoTemp = null;
+
+function lerRegistros() {
+  try { return JSON.parse(localStorage.getItem(CHAVE_REGISTROS)) || []; } catch (e) { return []; }
+}
+function vazio() { return { categoria: "", bairro: "", referencia: "", descricao: "", lat: null, lng: null, aceite: false }; }
+function maisComum(lista) {
+  const cont = {};
+  lista.forEach(x => { cont[x] = (cont[x] || 0) + 1; });
+  const ordem = Object.entries(cont).sort((a, b) => b[1] - a[1]);
+  return ordem.length ? ordem[0][0] : "—";
+}
+
+criarApp({
+  data() {
+    return {
+      categorias: CATEGORIAS,
+      bairros: BAIRROS_ZN,
+      statusFluxo: ["Recebido", "Em análise", "Verificado", "Encaminhado ao órgão competente", "Solucionado"],
+      registros: lerRegistros(),
+      form: vazio(),
+      filtro: "",
+      erro: "",
+      sucesso: "",
+      leafletOk: true,
+    };
+  },
+  computed: {
+    filtrados() { return this.filtro ? this.registros.filter(r => r.categoria === this.filtro) : this.registros; },
+    topCategoria() { const id = maisComum(this.registros.map(r => r.categoria)); return this.nomeCategoria(id); },
+    topBairro() { return maisComum(this.registros.map(r => r.bairro)); },
+  },
+  watch: {
+    filtrados() { this.desenharPontos(); },
+    registros: { deep: true, handler(lista) { try { localStorage.setItem(CHAVE_REGISTROS, JSON.stringify(lista)); } catch (e) { /* sem salvar */ } } },
+  },
+  mounted() {
+    if (!window.L) { this.leafletOk = false; return; }
+    mapaLeaflet = L.map(this.$refs.mapa).setView([-5.75, -35.24], 12);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(mapaLeaflet);
+    camadaPontos = L.layerGroup().addTo(mapaLeaflet);
+    mapaLeaflet.on("click", (e) => this.marcar(e.latlng.lat, e.latlng.lng));
+    this.desenharPontos();
+  },
+  methods: {
+    nomeCategoria(id) { const c = CATEGORIAS.find(x => x.id === id); return c ? c.nome : "—"; },
+    corCategoria(id) { const c = CATEGORIAS.find(x => x.id === id); return c ? c.cor : "#0b4f96"; },
+    formatarData(iso) { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); },
+
+    marcar(lat, lng) {
+      this.form.lat = lat; this.form.lng = lng; this.erro = "";
+      if (!mapaLeaflet) return;
+      if (pontoTemp) pontoTemp.remove();
+      pontoTemp = L.circleMarker([lat, lng], { radius: 10, color: "#fff", weight: 3, fillColor: "#f5b700", fillOpacity: 1 }).addTo(mapaLeaflet);
+    },
+
+    desenharPontos() {
+      if (!camadaPontos) return;
+      camadaPontos.clearLayers();
+      this.filtrados.forEach(r => {
+        // O texto do popup é montado com textContent (nunca HTML) para ninguém injetar código pela descrição.
+        const caixa = document.createElement("div");
+        const t = document.createElement("strong"); t.textContent = this.nomeCategoria(r.categoria);
+        const d = document.createElement("p"); d.textContent = r.descricao;
+        const s = document.createElement("small"); s.textContent = r.bairro + " · colaborativo, não confirmado";
+        caixa.append(t, d, s);
+        L.circleMarker([r.lat, r.lng], { radius: 9, color: "#fff", weight: 2, fillColor: this.corCategoria(r.categoria), fillOpacity: 0.95 })
+          .bindPopup(caixa).addTo(camadaPontos);
+      });
+    },
+
+    enviar() {
+      this.sucesso = "";
+      const f = this.form;
+      if (!f.categoria || !f.bairro) { this.erro = "Escolha a categoria e o bairro."; return; }
+      if (f.lat === null) { this.erro = "Clique no mapa para marcar onde fica a ocorrência."; return; }
+      if (f.descricao.length < 10) { this.erro = "Descreva o problema com pelo menos 10 letras."; return; }
+      if (!f.aceite) { this.erro = "Marque a confirmação sobre dados pessoais para enviar."; return; }
+      this.registros.unshift({
+        id: Date.now(), categoria: f.categoria, bairro: f.bairro, referencia: f.referencia,
+        descricao: f.descricao, lat: f.lat, lng: f.lng,
+        data: new Date().toISOString(), status: "recebido",
+      });
+      this.erro = "";
+      this.sucesso = "Registro recebido! Ele aparece na lista como colaborativo, ainda sem verificação.";
+      this.form = vazio();
+      if (pontoTemp) { pontoTemp.remove(); pontoTemp = null; }
+      this.desenharPontos();
+    },
+
+    irPara(r) {
+      if (!mapaLeaflet) return;
+      document.getElementById("registrar").scrollIntoView();
+      mapaLeaflet.setView([r.lat, r.lng], 16);
+    },
+    remover(id) { this.registros = this.registros.filter(r => r.id !== id); this.desenharPontos(); },
+    limpar() { if (confirm("Apagar todos os registros salvos neste navegador?")) { this.registros = []; this.desenharPontos(); } },
+  },
+}).mount("#app");
+</script>
 </body>
 </html>
