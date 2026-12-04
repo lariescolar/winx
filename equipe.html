@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equipe | Deságua ZN</title>
-  <meta name="description" content="Conheça as guildas Geo-Lufa e Distrito Titã, responsáveis pelo projeto Deságua ZN.">
+  <meta name="description" content="Conheça o projeto Deságua ZN, as disciplinas envolvidas, as guildas Geo-Lufa e Distrito Titã e os professores orientadores.">
   <meta name="theme-color" content="#0b4f96">
   <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
   <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
@@ -24,34 +24,81 @@
   <site-navbar ativo="equipe"></site-navbar>
 
   <page-hero titulo="Nossa" destaque="Equipe">
-    <p>Duas guildas, um projeto: a Geo-Lufa e o Distrito Titã trabalham juntas pela Zona Norte.</p>
+    <p>Duas guildas, um projeto: a Geo-Lufa e o Distrito Titã trabalham juntas pela Zona Norte de Natal.</p>
   </page-hero>
 
   <faixa-alerta>👥 Projeto do Módulo Interligando Saberes (MEG) — IFRN Campus Zona Norte</faixa-alerta>
 
   <main id="conteudo">
-    <secao titulo="As guildas" subtitulo="Troque os nomes de exemplo pelos integrantes reais (e, se quiserem, coloque as fotos).">
-      <div class="grid gap-6 lg:grid-cols-2">
-        <article v-for="g in guildas" :key="g.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+
+    <!-- 1. SOBRE O PROJETO -->
+    <secao id="sobre" titulo="Sobre o projeto" subtitulo="Alagamentos urbanos na Zona Norte de Natal/RN tratados como um problema socioambiental de responsabilidade compartilhada, e não só como um evento da chuva.">
+      <div class="mx-auto mb-10 max-w-3xl space-y-4 text-center texto-suave">
+        <p>As chuvas frequentes causam alagamentos que afetam a rotina da Zona Norte: dificultam o acesso ao trabalho, à saúde e à educação, trazem riscos à segurança, geram prejuízos ao comércio local e expõem moradores a doenças pelo contato com água contaminada.</p>
+        <p>O problema é agravado pela impermeabilização do solo, por uma drenagem subdimensionada ou obstruída, pela ocupação de áreas sensíveis e pelo descarte irregular de lixo. Os relatos dos moradores ficam dispersos, sem um canal comunitário para acompanhar as ocorrências.</p>
+      </div>
+      <h3 class="mb-5 text-center text-xl font-extrabold">Nossas três ações</h3>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article v-for="a in acoes" :key="a.titulo" class="card border border-base-300 bg-base-100 shadow-sm">
           <div class="card-body">
-            <span class="badge font-extrabold" :class="g.badge">{{ g.area }}</span>
-            <h3 class="card-title text-2xl">{{ g.nome }}</h3>
-            <p class="texto-suave text-sm">{{ g.papel }}</p>
-            <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-              <li v-for="m in g.membros" :key="m" class="flex items-center gap-3">
-                <!-- Para colocar foto: <img src="assets/img/equipe/nome.jpg" alt="Foto de Fulana"> dentro do div.w-12 -->
-                <div class="avatar avatar-placeholder"><div class="w-12 rounded-full bg-primary text-primary-content"><span>{{ m.charAt(0) }}</span></div></div>
-                <span class="text-sm font-semibold">{{ m }}</span>
-              </li>
-            </ul>
+            <span class="text-3xl" aria-hidden="true">{{ a.icone }}</span>
+            <h4 class="card-title">{{ a.titulo }}</h4>
+            <p class="texto-suave text-sm">{{ a.texto }}</p>
           </div>
         </article>
       </div>
     </secao>
 
-    <secao alt titulo="Orientação">
-      <p class="mx-auto max-w-xl text-center texto-suave">Professor(a) orientador(a): <b>a preencher</b></p>
+    <!-- 2. DISCIPLINAS ENVOLVIDAS -->
+    <secao alt id="disciplinas" titulo="Disciplinas envolvidas" subtitulo="Três áreas do conhecimento trabalham juntas neste projeto.">
+      <div class="grid gap-5 md:grid-cols-3">
+        <article v-for="d in disciplinas" :key="d.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ d.icone }}</span>
+            <h3 class="card-title">{{ d.nome }}</h3>
+            <p class="texto-suave text-sm">{{ d.texto }}</p>
+          </div>
+        </article>
+      </div>
     </secao>
+
+    <!-- 3. GUILDAS (Geo-Lufa e Distrito Titã) -->
+    <secao v-for="(g, i) in guildas" :key="g.nome" :alt="i % 2 === 1" :id="g.id" :titulo="g.nome" :subtitulo="g.papel">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="m in g.membros" :key="m.nome" class="card border border-base-300 border-t-4 border-t-secondary bg-base-100 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+          <div class="card-body items-center gap-2 p-5 text-center">
+            <div class="avatar avatar-placeholder">
+              <div class="w-24 rounded-full bg-primary text-primary-content ring-4 ring-secondary ring-offset-4 ring-offset-base-100">
+                <img v-if="m.foto && !m.falhou" :src="m.foto" :alt="'Foto de ' + m.nome" loading="lazy" class="size-full object-cover" @error="m.falhou = true">
+                <span v-else class="text-3xl font-extrabold" aria-hidden="true">{{ m.nome.charAt(0) }}</span>
+              </div>
+            </div>
+            <h3 class="mt-2 text-lg font-extrabold leading-tight">{{ m.nome }}</h3>
+            <span v-if="m.funcao" class="badge badge-primary h-auto whitespace-normal py-1 text-center text-xs font-bold">{{ m.funcao }}</span>
+            <p v-if="m.descricao" class="texto-suave text-sm">{{ m.descricao }}</p>
+          </div>
+        </li>
+      </ul>
+    </secao>
+
+    <!-- 4. PROFESSORES ORIENTADORES -->
+    <secao id="orientacao" titulo="Professores orientadores" subtitulo="Quem acompanha o projeto em cada área.">
+      <ul class="mx-auto grid max-w-4xl gap-5 md:grid-cols-3">
+        <li v-for="p in professores" :key="p.disciplina" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body items-center text-center">
+            <div class="avatar avatar-placeholder">
+              <div class="w-24 rounded-full bg-primary text-primary-content">
+                <img v-if="p.foto && !p.falhou" :src="p.foto" :alt="'Foto de ' + (p.nome || 'professor(a) de ' + p.disciplina)" loading="lazy" class="size-full object-cover" @error="p.falhou = true">
+                <span v-else class="text-3xl font-extrabold" aria-hidden="true">{{ (p.nome || p.disciplina).charAt(0) }}</span>
+              </div>
+            </div>
+            <span class="badge badge-secondary mt-2 font-bold">{{ p.disciplina }}</span>
+            <h3 class="font-extrabold leading-tight">{{ p.nome || 'Nome a preencher' }}</h3>
+          </div>
+        </li>
+      </ul>
+    </secao>
+
   </main>
 
   <site-footer></site-footer>
@@ -63,12 +110,60 @@
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
+/*
+  COMO COMPLETAR ESTA PÁGINA
+  - Função: em cada integrante, preencha
+      funcao: "Desenvolvedora do mapa"   (título curto, aparece num selo)
+      descricao: "Criou o mapa colaborativo e o formulário de registro de alagamentos."   (explicação da função, aparece embaixo)
+    Enquanto estiverem vazios, nada aparece no card. NÃO ESQUEÇA de preencher!
+  - Foto: coloque o arquivo em assets/img/equipe/ com o nome indicado em "foto".
+    Enquanto o arquivo não existir, aparece a inicial do nome (nada quebra).
+  - Professores: preencha "nome" do(a) professor(a) de Marketing e coloque as fotos em
+    assets/img/professores/ (mesmo esquema das fotos da equipe).
+*/
 criarApp({
   data() {
     return {
+      acoes: [
+        { icone: "🗺️", titulo: "Site e Mapa Colaborativo", texto: "Plataforma web onde a população registra ocorrências (alagamentos, bueiros obstruídos, erosões), formando um banco de dados visual para o monitoramento comunitário." },
+        { icone: "📢", titulo: "Campanha de Marketing Social", texto: "Ações de conscientização para moradores e lojistas, com o selo \"Comércio parceiro\" e materiais sobre o descarte correto de resíduos." },
+        { icone: "🤖", titulo: "Protótipo de Robô Coletor", texto: "Embarcação em escala reduzida, controlada por controle remoto, que coleta resíduos flutuantes em ambiente controlado e une robótica e educação ambiental." },
+      ],
+      disciplinas: [
+        { icone: "🌍", nome: "Geografia", texto: "Analisa os alagamentos urbanos, o uso do solo e a ocupação da Zona Norte." },
+        { icone: "📈", nome: "Marketing", texto: "Planeja a campanha social e as parcerias com o comércio local." },
+        { icone: "💻", nome: "Design Web", texto: "Projeta e desenvolve o site e o mapa colaborativo." },
+      ],
       guildas: [
-        { area: "INFORMÁTICA", badge: "badge-primary", nome: "Geo-Lufa", papel: "Site, mapa colaborativo, banco de dados e protótipo do robô.", membros: ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"] },
-        { area: "COMÉRCIO", badge: "badge-accent", nome: "Distrito Titã", papel: "Campanha de marketing social, parcerias e contato com a comunidade.", membros: ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"] },
+        {
+          id: "geo-lufa", nome: "Geo-Lufa",
+          papel: "Site, mapa colaborativo, banco de dados e protótipo do robô.",
+          membros: [
+            { nome: "Larissa Beatriz", funcao: "Estrutura do site", descricao: "Criou a base do site: o modelo de página, o tema de cores, o menu, o rodapé e a página inicial, que todas as outras páginas usam.", foto: "assets/img/equipe/larissa-beatriz.jpg" },
+            { nome: "Camyla Ruth",     funcao: "Mapa e banco de dados", descricao: "Desenvolveu a página do mapa colaborativo e o servidor em Flask com banco de dados MySQL que guarda os registros de alagamentos.", foto: "assets/img/equipe/camyla-ruth.jpg" },
+            { nome: "Vitória Vale",    funcao: "Página Problemas", descricao: "Pesquisou e escreveu a página que explica o problema dos alagamentos na Zona Norte.", foto: "assets/img/equipe/vitoria-vale.jpg" },
+            { nome: "Kauany Costa",    funcao: "Robô Coletor e Campanha", descricao: "Criou as páginas do protótipo do robô coletor e da campanha de conscientização.", foto: "assets/img/equipe/kauany-costa.jpg" },
+            { nome: "Anne Julie",      funcao: "Página Soluções", descricao: "Desenvolveu a página que mostra o que cabe ao Estado, à população e ao projeto para reduzir os alagamentos.", foto: "assets/img/equipe/anne-julie.jpg" },
+            { nome: "Esther Vitória",  funcao: "Equipe, acessibilidade e testes", descricao: "Montou a página da equipe, cuidou da acessibilidade (alto contraste e tamanho da letra) e fez os testes finais de links, imagens e menu no celular e no computador.", foto: "assets/img/equipe/esther-vitoria.jpg" },
+          ],
+        },
+        {
+          id: "distrito-tita", nome: "Distrito Titã",
+          papel: "Campanha de marketing social, parcerias e contato com a comunidade.",
+          membros: [
+            { nome: "Antonio Miguel", funcao: "", descricao: "", foto: "assets/img/equipe/antonio-miguel.jpg" },
+            { nome: "Davi Lucas",     funcao: "", descricao: "", foto: "assets/img/equipe/davi-lucas.jpg" },
+            { nome: "Quievo Rocha",   funcao: "", descricao: "", foto: "assets/img/equipe/quievo-rocha.jpg" },
+            { nome: "Larissa Carlos", funcao: "", descricao: "", foto: "assets/img/equipe/larissa-carlos.jpg" },
+            { nome: "Gabriel Miller", funcao: "", descricao: "", foto: "assets/img/equipe/gabriel-miller.jpg" },
+            { nome: "Lucas Gabriel",  funcao: "", descricao: "", foto: "assets/img/equipe/lucas-gabriel.jpg" },
+          ],
+        },
+      ],
+      professores: [
+        { disciplina: "Geografia",  nome: "Maria José Marjorie Ramos da Silva", foto: "assets/img/professores/maria-jose-marjorie.jpg" },
+        { disciplina: "Marketing",  nome: "", foto: "assets/img/professores/marketing.jpg" },
+        { disciplina: "Design Web", nome: "Cesimar Xavier de Souza Dias", foto: "assets/img/professores/cesimar-xavier.jpg" },
       ],
     };
   },
