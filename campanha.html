@@ -10,28 +10,35 @@
   <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
   <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Nossos temas azuis (cores da logo) -->
   <link rel="stylesheet" href="assets/css/tema.css">
 </head>
 <body class="min-h-screen">
 
-<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
 <div id="app" v-cloak>
 
   <site-navbar ativo="campanha"></site-navbar>
 
   <page-hero titulo="Campanha" destaque="de Conscientização">
     <p>Marketing social para moradores e comerciantes da Zona Norte: descarte correto, comunicação de problemas e cuidado durante as chuvas.</p>
-    <a href="#acoes" class="btn btn-primary">Ver as ações</a>
+    <a href="#participar" class="btn btn-primary">Quero participar</a>
   </page-hero>
 
   <faixa-alerta>♻️ Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.</faixa-alerta>
 
   <main id="conteudo">
-    <secao id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
+
+    <!-- 1. OBJETIVO DA CAMPANHA -->
+    <secao id="objetivo" titulo="Objetivo da campanha" subtitulo="Por que ela existe.">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <p>A campanha é uma ação de marketing social feita para moradores e comerciantes da Zona Norte. Ela quer incentivar o descarte correto de resíduos, mostrar como comunicar problemas aos canais certos e orientar sobre o cuidado durante as chuvas.</p>
+        <p class="rounded-box border-l-4 border-secondary bg-base-200 p-4 italic">[Escreva aqui, com as palavras do grupo, a meta da campanha. Ex.: quantas lojas e escolas alcançar.]</p>
+      </div>
+    </secao>
+
+    <!-- 2. AÇÕES -->
+    <secao alt id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <article v-for="a in acoes" :key="a.nome" class="card border border-base-300 bg-base-100 shadow-sm">
           <div class="card-body">
@@ -43,19 +50,18 @@
       </div>
     </secao>
 
-    <secao alt titulo="Selo “Comércio parceiro”" subtitulo="Voluntário, para quem apoia a divulgação e a boa gestão de resíduos.">
-      <div class="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[auto_1fr]">
-        <div class="mx-auto grid size-40 place-items-center rounded-full border-8 border-secondary bg-base-100 text-center text-sm font-extrabold text-primary shadow-xl">
-          <span>COMÉRCIO<br>PARCEIRO<br>♻️</span>
-        </div>
-        <ul class="space-y-3">
-          <li v-for="c in criterios" :key="c" class="flex gap-3 rounded-box border border-base-300 bg-base-100 p-4 text-sm"><span class="text-secondary" aria-hidden="true">✔</span><span>{{ c }}</span></li>
-        </ul>
+    <!-- 3. CARTAZES E ARTES DO COMÉRCIO -->
+    <secao id="cartazes" titulo="Cartazes e artes do Comércio" subtitulo="Materiais criados pela turma de Comércio.">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <figure v-for="f in materiais" :key="f.src" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+          <img :src="f.src" :alt="f.alt" loading="lazy" class="aspect-[4/3] w-full object-cover">
+          <figcaption class="p-3 text-sm texto-suave">{{ f.legenda }}</figcaption>
+        </figure>
       </div>
-      <p class="mt-6 text-center text-xs texto-suave">Critérios de exemplo — o grupo de Comércio define as regras finais do selo.</p>
     </secao>
 
-    <secao titulo="Mensagens-chave">
+    <!-- 4. MENSAGENS-CHAVE -->
+    <secao alt titulo="Mensagens-chave">
       <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
         <div v-for="m in mensagens" :key="m.titulo" class="rounded-box border border-secondary bg-base-200 p-5 text-center">
           <h3 class="font-extrabold text-primary">{{ m.titulo }}</h3>
@@ -64,15 +70,37 @@
       </div>
     </secao>
 
-    <secao alt titulo="Materiais" subtitulo="Cartazes, panfletos e vídeos entram aqui conforme ficarem prontos.">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Troque a div por <img src="assets/img/campanha/cartaz1.png" alt="Descrição do cartaz"> -->
-        <figure v-for="n in 3" :key="n" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
-          <div class="banner-agua grid aspect-[4/3] place-items-center texto-suave">🖼️ material {{ n }}</div>
-          <figcaption class="p-3 text-sm texto-suave">Legenda do material {{ n }}</figcaption>
-        </figure>
+    <!-- 5. SLOGANS E REDES SOCIAIS -->
+    <secao id="slogans" titulo="Slogans e redes sociais" subtitulo="Frases da campanha e onde acompanhar.">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="s in slogans" :key="s" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body"><p class="text-lg font-bold text-primary">“{{ s }}”</p></div>
+        </article>
+        <article class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge badge-secondary font-bold">REDES SOCIAIS</span>
+            <h3 class="card-title text-primary">Siga e compartilhe</h3>
+            <p class="texto-suave text-sm">Instagram: [@perfil]<br>Hashtag: [#hashtag]</p>
+          </div>
+        </article>
       </div>
     </secao>
+
+    <!-- 6. COMO PARTICIPAR -->
+    <secao alt id="participar" titulo="Como participar" subtitulo="Qualquer pessoa pode ajudar.">
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <li v-for="(p, i) in passos" :key="p.titulo" class="card border border-base-300 bg-base-100 text-center shadow-sm">
+          <div class="card-body items-center">
+            <span class="text-4xl" aria-hidden="true">{{ p.icone }}</span>
+            <span class="badge badge-primary font-bold">Passo {{ i + 1 }}</span>
+            <h3 class="card-title text-primary text-base">{{ p.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ p.texto }}</p>
+          </div>
+        </li>
+      </ol>
+      <p class="mt-6 text-center"><a href="robo-coletor.html" class="btn btn-primary">Conhecer o Robô Coletor →</a></p>
+    </secao>
+
   </main>
 
   <site-footer></site-footer>
@@ -95,15 +123,22 @@ criarApp({
         { icone: "🏪", nome: "Visitas ao comércio", texto: "Conversa com comerciantes parceiros sobre divulgação e descarte correto." },
         { icone: "🏫", nome: "Escolas e associações", texto: "Mobilização de quem já tem contato com a comunidade para espalhar os materiais." },
       ],
-      criterios: [
-        "Divulgar os materiais da campanha no estabelecimento.",
-        "Adotar boas práticas de gestão e descarte de resíduos.",
-        "Orientar clientes sobre descarte correto e canais para comunicar problemas.",
+      materiais: [
+        { src: "assets/img/campanha/cartaz1.png", alt: "Cartaz 1 da campanha", legenda: "Cartaz 1" },
+        { src: "assets/img/campanha/cartaz2.png", alt: "Cartaz 2 da campanha", legenda: "Cartaz 2" },
+        { src: "assets/img/campanha/arte1.png", alt: "Arte da campanha para redes sociais", legenda: "Arte para redes sociais" },
       ],
       mensagens: [
         { titulo: "Descarte certo", texto: "Lixo no lugar e no horário certos." },
         { titulo: "Avise quem pode resolver", texto: "Comunique bueiros entupidos e alagamentos aos canais oficiais." },
         { titulo: "Cuide-se na chuva", texto: "Não atravesse áreas alagadas." },
+      ],
+      slogans: ["[Slogan 1]", "[Slogan 2]"],
+      passos: [
+        { icone: "👀", titulo: "Conheça", texto: "Veja os cartazes e as mensagens da campanha." },
+        { icone: "📲", titulo: "Divulgue", texto: "Compartilhe as artes nas redes com a hashtag." },
+        { icone: "🗺️", titulo: "Registre", texto: "Use o QR Code para marcar problemas no mapa colaborativo." },
+        { icone: "🏪", titulo: "Apoie", texto: "Comerciantes podem colar os cartazes e orientar os clientes." },
       ],
     };
   },
