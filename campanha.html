@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="desagua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campanha | Deságua ZN</title>
+  <meta name="description" content="Campanha de marketing social sobre descarte correto de resíduos e prevenção de transtornos causados pelas chuvas.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+</head>
+<body class="min-h-screen">
+
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
+
+  <site-navbar ativo="campanha"></site-navbar>
+
+  <page-hero titulo="Campanha" destaque="de Conscientização">
+    <p>Marketing social para moradores e comerciantes da Zona Norte: descarte correto, comunicação de problemas e cuidado durante as chuvas.</p>
+    <a href="#acoes" class="btn btn-primary">Ver as ações</a>
+  </page-hero>
+
+  <faixa-alerta>♻️ Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.</faixa-alerta>
+
+  <main id="conteudo">
+    <secao id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="a in acoes" :key="a.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ a.icone }}</span>
+            <h3 class="card-title text-primary">{{ a.nome }}</h3>
+            <p class="texto-suave text-sm">{{ a.texto }}</p>
+          </div>
+        </article>
+      </div>
+    </secao>
+
+    <secao alt titulo="Selo “Comércio parceiro”" subtitulo="Voluntário, para quem apoia a divulgação e a boa gestão de resíduos.">
+      <div class="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[auto_1fr]">
+        <div class="mx-auto grid size-40 place-items-center rounded-full border-8 border-secondary bg-base-100 text-center text-sm font-extrabold text-primary shadow-xl">
+          <span>COMÉRCIO<br>PARCEIRO<br>♻️</span>
+        </div>
+        <ul class="space-y-3">
+          <li v-for="c in criterios" :key="c" class="flex gap-3 rounded-box border border-base-300 bg-base-100 p-4 text-sm"><span class="text-secondary" aria-hidden="true">✔</span><span>{{ c }}</span></li>
+        </ul>
+      </div>
+      <p class="mt-6 text-center text-xs texto-suave">Critérios de exemplo — o grupo de Comércio define as regras finais do selo.</p>
+    </secao>
+
+    <secao titulo="Mensagens-chave">
+      <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
+        <div v-for="m in mensagens" :key="m.titulo" class="rounded-box border border-secondary bg-base-200 p-5 text-center">
+          <h3 class="font-extrabold text-primary">{{ m.titulo }}</h3>
+          <p class="mt-1 text-sm texto-suave">{{ m.texto }}</p>
+        </div>
+      </div>
+    </secao>
+
+    <secao alt titulo="Materiais" subtitulo="Cartazes, panfletos e vídeos entram aqui conforme ficarem prontos.">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Troque a div por <img src="assets/img/campanha/cartaz1.png" alt="Descrição do cartaz"> -->
+        <figure v-for="n in 3" :key="n" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+          <div class="banner-agua grid aspect-[4/3] place-items-center texto-suave">🖼️ material {{ n }}</div>
+          <figcaption class="p-3 text-sm texto-suave">Legenda do material {{ n }}</figcaption>
+        </figure>
+      </div>
+    </secao>
+  </main>
+
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
+
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+criarApp({
+  data() {
+    return {
+      acoes: [
+        { icone: "🪧", nome: "Cartazes e panfletos", texto: "Material simples para colar e distribuir nas lojas, escolas e associações." },
+        { icone: "🎬", nome: "Vídeos curtos", texto: "Conteúdo rápido para redes sociais, mostrando o caminho do lixo até o bueiro." },
+        { icone: "📱", nome: "Redes sociais", texto: "Publicações com linguagem acessível e a identidade visual do projeto." },
+        { icone: "🔳", nome: "QR Codes", texto: "Levam direto ao site e ao mapa colaborativo para registrar ocorrências." },
+        { icone: "🏪", nome: "Visitas ao comércio", texto: "Conversa com comerciantes parceiros sobre divulgação e descarte correto." },
+        { icone: "🏫", nome: "Escolas e associações", texto: "Mobilização de quem já tem contato com a comunidade para espalhar os materiais." },
+      ],
+      criterios: [
+        "Divulgar os materiais da campanha no estabelecimento.",
+        "Adotar boas práticas de gestão e descarte de resíduos.",
+        "Orientar clientes sobre descarte correto e canais para comunicar problemas.",
+      ],
+      mensagens: [
+        { titulo: "Descarte certo", texto: "Lixo no lugar e no horário certos." },
+        { titulo: "Avise quem pode resolver", texto: "Comunique bueiros entupidos e alagamentos aos canais oficiais." },
+        { titulo: "Cuide-se na chuva", texto: "Não atravesse áreas alagadas." },
+      ],
+    };
+  },
+}).mount("#app");
+</script>
+</body>
+</html>

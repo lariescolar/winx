@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="desagua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipe | Deságua ZN</title>
+  <meta name="description" content="Conheça as guildas Geo-Lufa e Distrito Titã, responsáveis pelo projeto Deságua ZN.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+</head>
+<body class="min-h-screen">
+
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
+
+  <site-navbar ativo="equipe"></site-navbar>
+
+  <page-hero titulo="Nossa" destaque="Equipe">
+    <p>Duas guildas, um projeto: a Geo-Lufa e o Distrito Titã trabalham juntas pela Zona Norte.</p>
+  </page-hero>
+
+  <faixa-alerta>👥 Projeto do Módulo Interligando Saberes (MEG) — IFRN Campus Zona Norte</faixa-alerta>
+
+  <main id="conteudo">
+    <secao titulo="As guildas" subtitulo="Troque os nomes de exemplo pelos integrantes reais (e, se quiserem, coloque as fotos).">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <article v-for="g in guildas" :key="g.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge font-extrabold" :class="g.badge">{{ g.area }}</span>
+            <h3 class="card-title text-2xl">{{ g.nome }}</h3>
+            <p class="texto-suave text-sm">{{ g.papel }}</p>
+            <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+              <li v-for="m in g.membros" :key="m" class="flex items-center gap-3">
+                <!-- Para colocar foto: <img src="assets/img/equipe/nome.jpg" alt="Foto de Fulana"> dentro do div.w-12 -->
+                <div class="avatar avatar-placeholder"><div class="w-12 rounded-full bg-primary text-primary-content"><span>{{ m.charAt(0) }}</span></div></div>
+                <span class="text-sm font-semibold">{{ m }}</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </secao>
+
+    <secao alt titulo="Orientação">
+      <p class="mx-auto max-w-xl text-center texto-suave">Professor(a) orientador(a): <b>a preencher</b></p>
+    </secao>
+  </main>
+
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
+
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+criarApp({
+  data() {
+    return {
+      guildas: [
+        { area: "INFORMÁTICA", badge: "badge-primary", nome: "Geo-Lufa", papel: "Site, mapa colaborativo, banco de dados e protótipo do robô.", membros: ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"] },
+        { area: "COMÉRCIO", badge: "badge-accent", nome: "Distrito Titã", papel: "Campanha de marketing social, parcerias e contato com a comunidade.", membros: ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"] },
+      ],
+    };
+  },
+}).mount("#app");
+</script>
+</body>
+</html>
