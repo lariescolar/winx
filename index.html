@@ -37,11 +37,12 @@
 
     <!-- 1. NOSSA JORNADA: a legenda aparece ao passar o mouse (ou com Tab) -->
     <secao id="jornada" titulo="Nossa Jornada" subtitulo="Registros das reuniões, visitas e etapas do projeto. Passe o mouse sobre as fotos.">
-      <!-- COMO TROCAR A FOTO: no array "jornada" (no final deste arquivo), preencha img: 'assets/img/index/reuniao1.jpg' e alt: 'Descrição da foto' -->
+      <!-- COMO TROCAR A FOTO: no array "jornada" (no final deste arquivo), preencha img: 'assets/img/index/reuniao1.jpg' e alt: 'Descrição da foto'.
+           Se a foto cortar algo importante, use posicao: "top", "bottom", "left" ou "right" (por padrão fica centralizada). -->
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <figure v-for="(j, i) in jornada" :key="j.titulo" tabindex="0"
                 class="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-box border border-base-300 bg-base-200 transition duration-300 hover:scale-[1.03] hover:shadow-xl focus:scale-[1.03]">
-          <img v-if="j.img" :src="j.img" :alt="j.alt" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-110">
+          <img v-if="j.img" :src="j.img" :alt="j.alt" :style="{ objectPosition: j.posicao || 'center' }" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-110">
           <div v-else class="banner-agua grid size-full place-items-center text-lg texto-suave">📷 foto {{ i + 1 }}</div>
           <span class="badge badge-secondary absolute left-3 top-3 font-bold">{{ j.data }}</span>
           <figcaption class="legenda-jornada absolute bottom-0 left-0 m-3 max-w-[88%] rounded-xl border-l-4 border-secondary bg-base-100 p-3 text-sm shadow-lg">
@@ -160,11 +161,12 @@ criarApp({
     return {
       jornada: [
         { data: "AGO 2026", titulo: "Primeira reunião",       texto: "Junção das guildas e escolha do tema.",              img: "", alt: "" },
-        { data: "SET 2026", titulo: "Visita aos bairros",     texto: "Fotos dos pontos que alagam na Zona Norte.",         img: "", alt: "" },
+        { data: "SET 2026", titulo: "Visita aos bairros",     texto: "Fotos dos pontos que alagam na Zona Norte.",         img: "assets/img/index/alagamento.jpg", alt: "Rua alagada com água barrenta em frente a um conjunto de prédios, com grama e postes de luz ao redor" },
         { data: "SET 2026", titulo: "Pesquisa com moradores", texto: "Ouvimos quem sofre com a chuva todo ano.",           img: "", alt: "" },
-        { data: "OUT 2026", titulo: "Montagem do robô",       texto: "Primeiros testes do protótipo coletor.",             img: "", alt: "" },
-        { data: "OUT 2026", titulo: "Criação do site",        texto: "Divisão das páginas entre as integrantes.",          img: "", alt: "" },
-        { data: "NOV 2026", titulo: "Campanha no comércio",   texto: "Cartazes nas lojas parceiras do bairro.",            img: "", alt: "" },
+        { data: "OUT 2026", titulo: "Inspiração para o robô", texto: "Barco coletor real que serve de modelo para o nosso protótipo.", img: "assets/img/index/robo-coletor.jpg", alt: "Barco coletor com esteira recolhendo lixo flutuante em um lago" },
+        { data: "OUT 2026", titulo: "Criação do site",        texto: "Divisão das páginas entre as integrantes.",          img: "assets/img/index/criacao-site.jpeg", alt: "Tela de computador com o código do site no editor e a lista de tarefas do projeto no GitHub" },
+        // Quando tiver a imagem do Instagram, preencha: img: "assets/img/index/instagram.jpg" e um alt descrevendo a arte (e, se for retrato, posicao: "top").
+        { data: "NOV 2026", titulo: "Campanha nas redes",     texto: "O Instagram do projeto leva a conscientização para a Zona Norte.", img: "assets/img/index/instagram.png", alt: "Imagem do Instagram com a arte do projeto" },
       ],
       acessos: [
         { icone: "🔍", titulo: "O que é o Deságua ZN?", texto: "Um projeto integrador das turmas de Informática e Comércio (2º ano) sobre os alagamentos que atingem nossos bairros.", href: "problema.html", link: "Entender o problema" },
