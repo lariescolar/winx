@@ -6,7 +6,7 @@
   <title>Robô Coletor | Deságua ZN</title>
   <meta name="description" content="Protótipo demonstrativo de embarcação coletora de resíduos flutuantes: robótica e sustentabilidade.">
   <meta name="theme-color" content="#0b4f96">
-  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+
   <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
   <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
@@ -30,7 +30,6 @@
 
   <main id="conteudo">
 
-    <!-- 1. O QUE É O ROBÔ (nova) -->
     <secao id="o-que-e" titulo="O que é o robô" subtitulo="Inspirado em modelos de “river cleaning boat”.">
       <div class="mx-auto max-w-3xl space-y-4">
         <p>O Robô Coletor é um protótipo em escala reduzida de uma embarcação controlada à distância que recolhe resíduos flutuantes. Ele une robótica, sustentabilidade e educação ambiental.</p>
@@ -48,7 +47,6 @@
       </div>
     </secao>
 
-    <!-- 2. COMO FUNCIONA: passo a passo com ícones (nova) -->
     <secao alt id="como" titulo="Como funciona" subtitulo="O caminho do resíduo, passo a passo.">
       <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         <li v-for="(p, i) in passos" :key="p.titulo" class="card border border-base-300 bg-base-100 text-center shadow-sm">
@@ -62,7 +60,6 @@
       </ol>
     </secao>
 
-    <!-- 3. MATERIAIS E CUSTO (nova) -->
     <secao id="materiais" titulo="Materiais e custo" subtitulo="O que usamos para construir o protótipo.">
       <div class="mx-auto max-w-3xl overflow-x-auto rounded-box border border-base-300">
         <table class="table">
@@ -81,14 +78,12 @@
       </div>
     </secao>
 
-    <!-- ETAPAS DE CONSTRUÇÃO (que já existia) -->
     <secao alt titulo="Etapas de construção" subtitulo="Começamos simples e só evoluímos depois de validar cada etapa.">
       <ul class="steps steps-vertical mx-auto w-full max-w-md">
         <li v-for="(e, i) in etapas" :key="e" class="step" :class="i < 2 ? 'step-primary' : ''">{{ e }}</li>
       </ul>
     </secao>
 
-    <!-- 4. GALERIA DE FOTOS E VÍDEO (atualizada) -->
     <secao id="galeria" titulo="Galeria da montagem" subtitulo="Fotos e vídeo dos testes.">
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <figure v-for="f in fotos" :key="f.src" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
@@ -102,7 +97,6 @@
       </video>
     </secao>
 
-    <!-- O QUE O ROBÔ NÃO É (que já existia) -->
     <secao alt titulo="O que o robô NÃO é">
       <div role="alert" class="alert alert-warning alert-soft mx-auto max-w-3xl items-start">
         <div class="space-y-2 text-sm">
@@ -112,7 +106,6 @@
       </div>
     </secao>
 
-    <!-- 5. PRÓXIMOS PASSOS (nova) -->
     <secao id="proximos-passos" titulo="Próximos passos" subtitulo="O que vem depois do protótipo.">
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <article v-for="c in proximos" :key="c.titulo" class="card border border-base-300 bg-base-100 shadow-sm">
