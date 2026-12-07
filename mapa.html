@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Mapa | Deságua ZN</title>
   <meta name="description" content="Mapa colaborativo para registrar alagamentos, bueiros obstruídos, crateras e erosões na Zona Norte de Natal.">
   <meta name="theme-color" content="#0b4f96">
@@ -16,7 +17,20 @@
   <!-- Nossos temas azuis (cores da logo) -->
   <link rel="stylesheet" href="assets/css/tema.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <style>.leaflet-container img{max-width:none!important}</style>
+  <style>
+    .leaflet-container img{max-width:none!important}
+
+    /* Mapa + formulário lado a lado, com o mapa maior */
+    .layout-registro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.5rem;width:100%;align-items:stretch}
+    .layout-registro > *{min-width:0}
+    .mapa-caixa{height:560px;min-height:560px;width:100%}
+    .form-registro{height:100%}
+
+    @media (max-width:1023px){
+      .layout-registro{grid-template-columns:minmax(0,1fr)}
+      .mapa-caixa{height:420px;min-height:420px}
+    }
+  </style>
 </head>
 <body class="min-h-screen">
 
@@ -34,19 +48,21 @@
 
   <main id="conteudo">
     <secao id="registrar" titulo="Registrar e ver ocorrências" subtitulo="Passo 1: clique no mapa. Passo 2: preencha o formulário. Passo 3: envie.">
-      <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div class="layout-registro">
 
         <!-- MAPA -->
         <div class="isolate">
-          <div ref="mapa" class="h-[420px] w-full rounded-box border border-base-300" role="application" aria-label="Mapa da Zona Norte de Natal. Clique para marcar a posição da ocorrência."></div>
+          <div ref="mapa" class="mapa-caixa rounded-box border border-base-300" role="application" aria-label="Mapa da Zona Norte de Natal. Clique para marcar a posição da ocorrência."></div>
           <div v-if="!leafletOk" role="alert" class="alert alert-warning mt-3 text-sm">O mapa não carregou (verifique a internet). Você ainda pode usar o formulário e a lista ao lado.</div>
           <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-            <span v-for="c in categorias" :key="c.id" class="badge badge-outline gap-1"><i class="inline-block size-2.5 rounded-full" :style="{ background: c.cor }"></i>{{ c.nome }}</span>
+            <span v-for="c in categorias" :key="c.id" class="badge badge-outline h-auto gap-1 whitespace-nowrap py-1">
+              <i class="inline-block size-2.5 shrink-0 rounded-full" :style="{ background: c.cor }"></i>{{ c.nome }}
+            </span>
           </div>
         </div>
 
         <!-- FORMULÁRIO (sem <form>: os eventos são tratados pelo Vue) -->
-        <div class="card border border-base-300 bg-base-200">
+        <div class="card form-registro border border-base-300 bg-base-200">
           <div class="card-body gap-3">
             <h3 class="card-title text-primary">Nova ocorrência</h3>
 
@@ -77,19 +93,29 @@
               <textarea v-model.trim="form.descricao" maxlength="300" rows="3" class="textarea w-full" placeholder="O que você viu? Desde quando?"></textarea>
             </label>
 
+            <label class="flex w-full flex-col gap-1">
+              <span class="text-sm font-semibold">Foto (opcional)</span>
+              <input ref="foto" type="file" accept="image/*" class="file-input w-full" @change="escolherFoto">
+              <span v-if="fotoProcessando" class="text-xs texto-suave">Preparando a foto…</span>
+              <div v-if="form.foto" class="mt-2 flex items-start gap-2">
+                <img :src="form.foto" alt="Prévia da foto escolhida" class="max-h-40 rounded-box object-cover">
+                <button type="button" class="btn btn-ghost btn-xs text-error" @click="tirarFoto">Remover foto</button>
+              </div>
+            </label>
+
             <p class="text-sm" :class="form.lat ? 'text-secondary font-semibold' : 'texto-suave'">
               📍 {{ form.lat ? 'Posição marcada: ' + form.lat.toFixed(5) + ', ' + form.lng.toFixed(5) : 'Clique no mapa para marcar a posição.' }}
             </p>
 
             <label class="label cursor-pointer items-start justify-start gap-3 text-xs">
-              <input v-model="form.aceite" type="checkbox" class="checkbox checkbox-primary checkbox-sm mt-0.5">
-              <span>Não incluí rostos, placas de veículos nem dados pessoais, e entendo que o registro é colaborativo e <b>não é confirmado automaticamente</b>. (LGPD: os dados ficam só neste navegador na versão de demonstração.)</span>
+              <input v-model="form.aceite" type="checkbox" class="checkbox checkbox-primary checkbox-sm mt-0.5 shrink-0">
+              <span class="whitespace-normal">Não incluí rostos, placas de veículos nem dados pessoais, e entendo que o registro é colaborativo e <b>não é confirmado automaticamente</b>. (LGPD: os dados ficam só neste navegador na versão de demonstração.)</span>
             </label>
 
             <div v-if="erro" role="alert" class="alert alert-error alert-soft text-sm">{{ erro }}</div>
             <div v-if="sucesso" role="status" class="alert alert-success alert-soft text-sm">{{ sucesso }}</div>
 
-            <button type="button" class="btn btn-primary" @click="enviar">Enviar registro</button>
+            <button type="button" class="btn btn-primary mt-auto" @click="enviar">Enviar registro</button>
           </div>
         </div>
       </div>
@@ -121,6 +147,7 @@
               <span class="badge badge-ghost">{{ r.bairro }}</span>
               <span class="badge badge-warning badge-soft">colaborativo · {{ r.status }}</span>
             </div>
+            <img v-if="r.foto" :src="r.foto" alt="Foto enviada com o registro" class="max-h-48 w-full rounded-box object-cover" loading="lazy">
             <p class="text-sm">{{ r.descricao }}</p>
             <p v-if="r.referencia" class="text-xs texto-suave">Referência: {{ r.referencia }}</p>
             <div class="mt-1 flex items-center justify-between text-xs texto-suave">
@@ -171,7 +198,7 @@ let mapaLeaflet = null, camadaPontos = null, pontoTemp = null;
 function lerRegistros() {
   try { return JSON.parse(localStorage.getItem(CHAVE_REGISTROS)) || []; } catch (e) { return []; }
 }
-function vazio() { return { categoria: "", bairro: "", referencia: "", descricao: "", lat: null, lng: null, aceite: false }; }
+function vazio() { return { categoria: "", bairro: "", referencia: "", descricao: "", lat: null, lng: null, aceite: false, foto: "" }; }
 function maisComum(lista) {
   const cont = {};
   lista.forEach(x => { cont[x] = (cont[x] || 0) + 1; });
@@ -191,6 +218,7 @@ criarApp({
       erro: "",
       sucesso: "",
       leafletOk: true,
+      fotoProcessando: false,
     };
   },
   computed: {
@@ -200,7 +228,7 @@ criarApp({
   },
   watch: {
     filtrados() { this.desenharPontos(); },
-    registros: { deep: true, handler(lista) { try { localStorage.setItem(CHAVE_REGISTROS, JSON.stringify(lista)); } catch (e) { /* sem salvar */ } } },
+    registros: { deep: true, handler(lista) { try { localStorage.setItem(CHAVE_REGISTROS, JSON.stringify(lista)); } catch (e) { this.erro = "O navegador ficou sem espaço para guardar fotos. Remova registros antigos."; } } },
   },
   mounted() {
     if (!window.L) { this.leafletOk = false; return; }
@@ -212,11 +240,40 @@ criarApp({
     camadaPontos = L.layerGroup().addTo(mapaLeaflet);
     mapaLeaflet.on("click", (e) => this.marcar(e.latlng.lat, e.latlng.lng));
     this.desenharPontos();
+
+    // Recalcula o mapa sempre que o contêiner mudar de tamanho (corrige o fundo cinza)
+    const caixaMapa = this.$refs.mapa;
+    new ResizeObserver(() => mapaLeaflet.invalidateSize()).observe(caixaMapa);
+    setTimeout(() => mapaLeaflet.invalidateSize(), 500);
   },
   methods: {
     nomeCategoria(id) { const c = CATEGORIAS.find(x => x.id === id); return c ? c.nome : "—"; },
     corCategoria(id) { const c = CATEGORIAS.find(x => x.id === id); return c ? c.cor : "#0b4f96"; },
     formatarData(iso) { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); },
+
+    // Foto opcional: reduz para no máximo 800px e salva como texto (JPEG) junto com o registro
+    escolherFoto(ev) {
+      const arq = ev.target.files[0];
+      this.form.foto = "";
+      if (!arq) return;
+      if (!arq.type.startsWith("image/")) { this.erro = "Escolha um arquivo de imagem."; ev.target.value = ""; return; }
+      this.fotoProcessando = true; this.erro = "";
+      const img = new Image();
+      const url = URL.createObjectURL(arq);
+      img.onload = () => {
+        const escala = Math.min(1, 800 / Math.max(img.width, img.height));
+        const tela = document.createElement("canvas");
+        tela.width = Math.round(img.width * escala);
+        tela.height = Math.round(img.height * escala);
+        tela.getContext("2d").drawImage(img, 0, 0, tela.width, tela.height);
+        this.form.foto = tela.toDataURL("image/jpeg", 0.7);
+        URL.revokeObjectURL(url);
+        this.fotoProcessando = false;
+      };
+      img.onerror = () => { this.erro = "Não consegui abrir essa foto."; this.fotoProcessando = false; ev.target.value = ""; };
+      img.src = url;
+    },
+    tirarFoto() { this.form.foto = ""; if (this.$refs.foto) this.$refs.foto.value = ""; },
 
     marcar(lat, lng) {
       this.form.lat = lat; this.form.lng = lng; this.erro = "";
@@ -234,7 +291,9 @@ criarApp({
         const t = document.createElement("strong"); t.textContent = this.nomeCategoria(r.categoria);
         const d = document.createElement("p"); d.textContent = r.descricao;
         const s = document.createElement("small"); s.textContent = r.bairro + " · colaborativo, não confirmado";
-        caixa.append(t, d, s);
+        caixa.append(t, d);
+        if (r.foto) { const img = document.createElement("img"); img.src = r.foto; img.alt = "Foto do registro"; img.style.cssText = "max-width:200px;border-radius:6px;margin:4px 0;display:block"; caixa.append(img); }
+        caixa.append(s);
         L.circleMarker([r.lat, r.lng], { radius: 9, color: "#fff", weight: 2, fillColor: this.corCategoria(r.categoria), fillOpacity: 0.95 })
           .bindPopup(caixa).addTo(camadaPontos);
       });
@@ -246,15 +305,17 @@ criarApp({
       if (!f.categoria || !f.bairro) { this.erro = "Escolha a categoria e o bairro."; return; }
       if (f.lat === null) { this.erro = "Clique no mapa para marcar onde fica a ocorrência."; return; }
       if (f.descricao.length < 10) { this.erro = "Descreva o problema com pelo menos 10 letras."; return; }
+      if (this.fotoProcessando) { this.erro = "Aguarde a foto terminar de carregar."; return; }
       if (!f.aceite) { this.erro = "Marque a confirmação sobre dados pessoais para enviar."; return; }
       this.registros.unshift({
         id: Date.now(), categoria: f.categoria, bairro: f.bairro, referencia: f.referencia,
-        descricao: f.descricao, lat: f.lat, lng: f.lng,
+        descricao: f.descricao, lat: f.lat, lng: f.lng, foto: f.foto || null,
         data: new Date().toISOString(), status: "recebido",
       });
       this.erro = "";
       this.sucesso = "Registro recebido! Ele aparece na lista como colaborativo, ainda sem verificação.";
       this.form = vazio();
+      if (this.$refs.foto) this.$refs.foto.value = "";
       if (pontoTemp) { pontoTemp.remove(); pontoTemp = null; }
       this.desenharPontos();
     },

@@ -6,67 +6,129 @@
   <title>Soluções | Deságua ZN</title>
   <meta name="description" content="Soluções para os alagamentos na Zona Norte de Natal: o que cabe ao Estado, à população e ao projeto.">
   <meta name="theme-color" content="#0b4f96">
-  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
   <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
   <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Nossos temas azuis (cores da logo) -->
   <link rel="stylesheet" href="assets/css/tema.css">
 </head>
 <body class="min-h-screen">
 
-<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
 <div id="app" v-cloak>
 
   <site-navbar ativo="solucoes"></site-navbar>
 
   <page-hero titulo="Soluções" destaque="Compartilhadas">
     <p>Cada parte tem um papel: o Estado cuida da infraestrutura, a população colabora no dia a dia e o projeto informa, organiza dados e demonstra inovação.</p>
-    <a href="#abas" class="btn btn-primary">Explorar as soluções</a>
+    <a href="#problema" class="btn btn-primary">Explorar as soluções</a>
   </page-hero>
 
-  <faixa-alerta>🤝 A população colabora, mas não é responsável por falhas de infraestrutura nem pela falta de serviços públicos.</faixa-alerta>
+  <faixa-alerta> A população colabora, mas não é responsável por falhas de infraestrutura nem pela falta de serviços públicos.</faixa-alerta>
 
   <main id="conteudo">
-    <secao id="abas" titulo="Quem faz o quê?" subtitulo="Escolha uma categoria para ver as propostas.">
-      <div role="tablist" class="tabs tabs-box mx-auto mb-8 w-fit max-w-full flex-wrap justify-center">
-        <button v-for="(c, k) in categorias" :key="k" type="button" role="tab" class="tab h-auto min-h-10 whitespace-normal font-semibold"
-                :class="{ 'tab-active': aba === k }" :aria-selected="aba === k" @click="aba = k">{{ c.icone }} {{ c.nome }}</button>
+
+    <secao id="problema" titulo="Compreensão ampla do problema" subtitulo="Alagamento não tem uma causa só. Por isso a solução também não é de uma pessoa só.">
+      <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div v-for="c in causas" :key="c.titulo" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body p-5">
+            <span class="text-3xl" aria-hidden="true">{{ c.icone }}</span>
+            <h3 class="card-title text-base text-primary">{{ c.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ c.texto }}</p>
+          </div>
+        </div>
       </div>
-      <div class="mx-auto max-w-4xl" role="tabpanel">
-        <p class="mb-6 rounded-box border-l-4 border-secondary bg-base-200 p-4 texto-suave">{{ categorias[aba].intro }}</p>
-        <ul class="grid gap-3 md:grid-cols-2">
-          <li v-for="item in categorias[aba].itens" :key="item" class="flex gap-3 rounded-box border border-base-300 bg-base-100 p-4 text-sm">
-            <span class="text-secondary" aria-hidden="true">✔</span><span>{{ item }}</span>
-          </li>
-        </ul>
+      <p class="mx-auto mt-6 max-w-3xl rounded-box border-l-4 border-secondary bg-base-200 p-4 text-sm texto-suave">
+        Quando a chuva é forte, a água precisa de caminho para escoar. Se a drenagem é insuficiente <strong>e</strong> o lixo entope as bocas de lobo, o alagamento aparece. Resolver só um dos lados não basta: é preciso <strong>infraestrutura pública funcionando</strong> e <strong>hábitos responsáveis</strong> ao mesmo tempo.
+      </p>
+    </secao>
+
+    <secao id="estado" alt titulo=" Papel do Estado" subtitulo="Planejar, executar, fiscalizar e manter. Estas são recomendações a encaminhar aos órgãos competentes, não tarefas que o grupo possa executar.">
+      <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+        <article v-for="s in estado" :key="s.titulo" class="card overflow-hidden border border-base-300 bg-base-100 shadow-sm">
+          <figure class="aspect-[4/3] bg-base-200">
+            <img :src="s.img" :alt="s.alt" loading="lazy" class="h-full w-full object-cover" @error="semImagem($event, s.titulo)">
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title text-primary">{{ s.icone }} {{ s.titulo }}</h3>
+            <p class="text-sm">{{ s.o_que }}</p>
+            <p class="rounded-box bg-base-200 p-3 text-sm"><strong>Como ajuda:</strong> {{ s.ajuda }}</p>
+          </div>
+        </article>
       </div>
     </secao>
 
-    <secao alt titulo="As três categorias, lado a lado">
-      <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
-        <table class="table table-zebra">
-          <thead><tr><th>Categoria</th><th>Responsabilidade principal</th><th>Exemplos de ações</th></tr></thead>
-          <tbody>
-            <tr v-for="c in categorias" :key="c.nome">
-              <th>{{ c.icone }} {{ c.nome }}</th><td>{{ c.resp }}</td><td>{{ c.exemplos }}</td>
-            </tr>
-          </tbody>
-        </table>
+    <secao id="populacao" titulo=" Papel da População" subtitulo="A participação da sociedade complementa o poder público, sem substituir o dever dele.">
+      <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+        <article v-for="s in populacao" :key="s.titulo" class="card overflow-hidden border border-base-300 bg-base-100 shadow-sm">
+          <figure class="aspect-[4/3] bg-base-200">
+            <img :src="s.img" :alt="s.alt" loading="lazy" class="h-full w-full object-cover" @error="semImagem($event, s.titulo)">
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title text-primary">{{ s.icone }} {{ s.titulo }}</h3>
+            <p class="text-sm">{{ s.o_que }}</p>
+            <p class="rounded-box bg-base-200 p-3 text-sm"><strong>Como ajuda:</strong> {{ s.ajuda }}</p>
+          </div>
+        </article>
       </div>
     </secao>
 
-    <secao titulo="Conheça as ações do projeto">
-      <div class="grid gap-5 md:grid-cols-3">
-        <a href="mapa.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">🗺️</span><h3 class="card-title text-primary">Site e mapa</h3><p class="texto-suave text-sm">Registro colaborativo de ocorrências.</p></div></a>
-        <a href="campanha.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">📢</span><h3 class="card-title text-primary">Campanha</h3><p class="texto-suave text-sm">Marketing social com o comércio local.</p></div></a>
-        <a href="robo-coletor.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl">🤖</span><h3 class="card-title text-primary">Robô coletor</h3><p class="texto-suave text-sm">Protótipo demonstrativo de robótica e sustentabilidade.</p></div></a>
+    <secao id="areas-verdes" alt titulo=" Áreas verdes" subtitulo="Áreas permeáveis absorvem parte da água da chuva. Toque em uma imagem para ampliar.">
+      <div class="mx-auto grid max-w-3xl gap-8">
+        <article v-for="p in areasVerdes" :key="p.titulo" class="card border border-base-300 bg-base-100 p-4 shadow-sm">
+          <h3 class="mb-3 text-lg font-semibold text-primary">{{ p.titulo }}</h3>
+          <div class="grid grid-cols-2 gap-2 sm:gap-3">
+            <figure v-for="lado in ['antes', 'depois']" :key="lado" class="m-0">
+              <button type="button" class="group relative block w-full overflow-hidden rounded-box focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      :aria-label="'Ampliar imagem: ' + lado + ' — ' + p.titulo"
+                      @click="ampliar(p[lado], p[lado + 'Alt'], lado + ' — ' + p.titulo)">
+                <img :src="p[lado]" :alt="p[lado + 'Alt']" loading="lazy" class="aspect-[4/3] w-full object-cover transition group-hover:scale-105"
+                     @error="semImagem($event, lado + ' — ' + p.titulo)">
+                <span class="badge absolute left-2 top-2 font-semibold uppercase" :class="lado === 'antes' ? 'badge-warning' : 'badge-success'">{{ lado === 'antes' ? 'Antes' : 'Depois' }}</span>
+              </button>
+            </figure>
+          </div>
+          <p class="mt-3 text-sm"><strong>Como ajuda:</strong> {{ p.ajuda }}</p>
+        </article>
       </div>
+    </secao>
+
+    <section class="mx-auto max-w-4xl px-4 py-8" aria-label="Aviso importante">
+      <div role="note" class="alert alert-warning items-start text-sm shadow-sm">
+        <span class="text-2xl" aria-hidden="true">⚠️</span>
+        <div>
+          <p class="font-semibold">As obras dependem da Prefeitura</p>
+          <p>Drenagem, recuperação de lagoas, pavimentação e criação de áreas verdes são obras públicas. Elas exigem estudo técnico, orçamento e execução pelos órgãos competentes. O projeto Deságua ZN apresenta propostas e informações, mas <strong>não executa nem promete essas obras</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <secao alt titulo="Papel do projeto" subtitulo="Informar, conscientizar, organizar dados e demonstrar inovação. Nossas ações não substituem serviços públicos.">
+      <div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
+        <a href="mapa.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl"></span><h3 class="card-title text-primary">Site e mapa</h3><p class="texto-suave text-sm">Registro colaborativo de ocorrências.</p></div></a>
+        <a href="campanha.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl"></span><h3 class="card-title text-primary">Campanha</h3><p class="texto-suave text-sm">Marketing social com o comércio local.</p></div></a>
+        <a href="robo-coletor.html" class="card border border-base-300 bg-base-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div class="card-body"><span class="text-3xl"></span><h3 class="card-title text-primary">Robô coletor</h3><p class="texto-suave text-sm">Protótipo demonstrativo de robótica e sustentabilidade.</p></div></a>
+      </div>
+    </secao>
+
+    <secao id="fontes" titulo=" Fontes" subtitulo="Referências usadas nesta página.">
+      <ol class="mx-auto max-w-3xl list-decimal space-y-3 pl-6 text-sm">
+        <li v-for="f in fontes" :key="f.titulo">
+          <a v-if="f.url" :href="f.url" target="_blank" rel="noopener noreferrer" class="link link-primary break-words">{{ f.titulo }}</a>
+          <span v-else class="break-words">{{ f.titulo }}</span>
+          <span class="texto-suave"> — {{ f.descricao }}</span>
+        </li>
+      </ol>
     </secao>
   </main>
+
+  <div v-if="ampliada" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true" :aria-label="ampliada.legenda" @click.self="fechar()">
+    <figure class="m-0 max-h-full max-w-5xl">
+      <img :src="ampliada.src" :alt="ampliada.alt" class="mx-auto max-h-[80vh] w-auto max-w-full rounded-box" @error="semImagem($event, ampliada.legenda)">
+      <figcaption class="mt-3 text-center text-sm font-semibold capitalize text-white">{{ ampliada.legenda }}</figcaption>
+    </figure>
+    <button type="button" class="btn btn-circle btn-primary absolute right-4 top-4" aria-label="Fechar imagem ampliada" @click="fechar()">✕</button>
+  </div>
 
   <site-footer></site-footer>
   <acess-flutuantes></acess-flutuantes>
@@ -77,57 +139,105 @@
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
+
+const IMAGENS = {
+  drenagem:      "assets/img/solucoes/drenagem.jpg",
+  coleta:        "assets/img/solucoes/coleta.jpeg",
+  fiscalizacao:  "assets/img/solucoes/fiscalização.jpg",
+
+  descarte:      "assets/img/solucoes/descarte.jpg",
+  denuncia:      "assets/img/solucoes/denuncia.webp",
+  mutirao:       "assets/img/solucoes/mutirao.webp",
+
+  lagoaAntes:    "assets/img/solucoes/lagoa-antes.jpg",
+  lagoaDepois:   "assets/img/solucoes/lagoa-depois.jpg",
+};
+
 criarApp({
   data() {
     return {
-      aba: "estatal",
-      categorias: {
-        estatal: {
-          icone: "🏛️", nome: "Estado",
-          resp: "Planejar, executar, fiscalizar e manter infraestrutura e serviços.",
-          exemplos: "Drenagem, lagoas, manutenção viária, coleta de resíduos, fiscalização e transparência.",
-          intro: "Compete ao poder público planejar, executar, fiscalizar e manter os serviços urbanos. Estas são recomendações a encaminhar aos órgãos competentes — não tarefas que o grupo possa executar.",
-          itens: [
-            "Ampliar inspeção, limpeza e manutenção preventiva de galerias, bocas de lobo e canais, com cronogramas públicos.",
-            "Avaliar tecnicamente a capacidade e as condições das lagoas de captação, com desobstrução ou recuperação quando necessário.",
-            "Executar obras de drenagem a partir de estudos técnicos de cada bacia e dos pontos críticos.",
-            "Implantar infraestrutura verde (jardins de chuva, áreas permeáveis, pavimentos drenantes) quando tecnicamente adequada.",
-            "Reparar buracos, crateras, erosões e pavimentos danificados pelas chuvas.",
-            "Reforçar a coleta, a fiscalização do descarte irregular e os ecopontos.",
-            "Divulgar obras, ocorrências e providências, com canais acessíveis de solicitação e acompanhamento.",
-          ],
+      ampliada: null,
+
+      causas: [
+        { titulo: "Chuva intensa", texto: "Grandes volumes de água em pouco tempo, que a rede existente nem sempre comporta." },
+        { titulo: "Solo impermeabilizado", texto: "Asfalto e concreto impedem que a água infiltre e a empurram para as partes baixas." },
+        { titulo: "Lixo nos bueiros", texto: "Resíduos descartados na rua entopem bocas de lobo, galerias e canais." },
+        { titulo: "Drenagem insuficiente", texto: "Falta de manutenção, de planejamento por bacia e de obras nos pontos críticos." },
+      ],
+
+      estado: [
+        {
+          titulo: "Drenagem",
+          img: IMAGENS.drenagem, alt: "Galeria de drenagem e boca de lobo sendo limpas",
+          o_que: "Inspeção, limpeza e manutenção preventiva de galerias, bocas de lobo, canais e lagoas de captação, com obras guiadas por estudos técnicos de cada bacia.",
+          ajuda: "A água da chuva escoa mais rápido e para onde deve ir, o que reduz a altura e a duração dos alagamentos.",
         },
-        civil: {
-          icone: "🏘️", nome: "População",
-          resp: "Adotar práticas responsáveis e participar da conservação e da comunicação.",
-          exemplos: "Descarte correto, cuidado com espaços privados, comunicação de problemas, participação comunitária.",
-          intro: "A participação da sociedade civil complementa a atuação estatal, sem substituir o dever do poder público de oferecer infraestrutura e serviços adequados.",
-          itens: [
-            "Descartar resíduos nos locais e horários corretos, sem abandonar lixo, entulho ou óleo nas ruas e terrenos.",
-            "Manter calçadas e áreas privadas limpas, sem direcionar resíduos nem obstruir a drenagem.",
-            "Não abrir nem desobstruir estruturas de drenagem por conta própria, e não entrar em áreas alagadas.",
-            "Comunicar aos canais oficiais bueiros obstruídos, alagamentos, crateras e erosões.",
-            "Participar de reuniões, consultas públicas e iniciativas comunitárias, com informações verificáveis.",
-            "Apoiar campanhas educativas e orientar familiares, vizinhos e comerciantes.",
-            "Em chuva forte, evitar atravessar áreas alagadas e seguir as orientações dos órgãos de emergência.",
-          ],
+        {
+          titulo: "Coleta de lixo",
+          img: IMAGENS.coleta, alt: "Caminhão de coleta recolhendo resíduos em uma rua",
+          o_que: "Coleta regular em todas as ruas, mais ecopontos para entulho, móveis velhos e óleo de cozinha.",
+          ajuda: "Com o lixo recolhido e um lugar certo para descartar, ele deixa de chegar às bocas de lobo e aos canais.",
         },
-        projeto: {
-          icone: "💻", nome: "Projeto",
-          resp: "Informar, conscientizar, organizar dados e demonstrar inovação.",
-          exemplos: "Campanha de marketing social, site, mapa colaborativo e robô coletor demonstrativo.",
-          intro: "O projeto é educativo, informativo e demonstrativo. Suas ações não substituem serviços públicos de drenagem, fiscalização ou limpeza urbana.",
-          itens: [
-            "Campanha de marketing social para moradores e comerciantes, com linguagem acessível e identidade própria.",
-            "Selo voluntário “Comércio parceiro” para estabelecimentos que apoiem a divulgação e a boa gestão de resíduos.",
-            "Site responsivo com conteúdo educativo e propostas de solução.",
-            "Mapa colaborativo para moradores registrarem alagamentos e outros problemas ligados às chuvas.",
-            "Relatórios periódicos por categoria e bairro, sem dados pessoais, para órgãos públicos e associações.",
-            "Protótipo de embarcação coletora de resíduos flutuantes, testado só em ambiente controlado.",
-          ],
+        {
+          titulo: "Fiscalização",
+          img: IMAGENS.fiscalizacao, alt: "Agente público fiscalizando um terreno com descarte irregular",
+          o_que: "Fiscalizar o descarte irregular de lixo e entulho, orientar e aplicar as sanções previstas, além de divulgar obras e ocorrências com transparência.",
+          ajuda: "Desestimula o despejo em terrenos e canais e deixa claro à população o que está sendo feito.",
         },
-      },
+      ],
+
+      populacao: [
+        {
+          titulo: "Descarte correto",
+          img: IMAGENS.descarte, alt: "Morador colocando o lixo em sacos fechados para a coleta",
+          o_que: "Colocar o lixo nos dias e locais certos, levar entulho e óleo aos ecopontos e manter calçadas e áreas privadas limpas.",
+          ajuda: "Menos lixo na rua significa bueiros desobstruídos e água escoando melhor quando chove.",
+        },
+        {
+          titulo: "Denúncia",
+          img: IMAGENS.denuncia, alt: "Pessoa registrando um problema no celular",
+          o_que: "Comunicar aos canais oficiais bueiros entupidos, crateras, erosões e descarte irregular. Também é possível registrar no mapa colaborativo do projeto.",
+          ajuda: "O órgão responsável passa a saber onde agir primeiro, e os registros mostram quais pontos se repetem.",
+        },
+        {
+          titulo: "Mutirões",
+          img: IMAGENS.mutirao, alt: "Vizinhos recolhendo lixo juntos em uma praça",
+          o_que: "Ações de limpeza de praças e áreas comuns, organizadas com apoio de associações e dos órgãos competentes. Ninguém deve abrir ou desobstruir galerias por conta própria.",
+          ajuda: "Mantém os espaços públicos limpos, cria o hábito do cuidado coletivo e reforça o pedido por serviços públicos.",
+        },
+      ],
+
+      areasVerdes: [
+        {
+          titulo: "Lagoa de captação",
+          antes: IMAGENS.lagoaAntes, antesAlt: "Lagoa de captação com lixo e vegetação descontrolada",
+          depois: IMAGENS.lagoaDepois, depoisAlt: "Lagoa de captação limpa, com margens vegetadas",
+          ajuda: "Uma lagoa limpa e com margens vegetadas guarda e infiltra a água da chuva, aliviando as ruas do entorno.",
+        },
+      ],
+
+
+      fontes: [
+        { titulo: "Lei nº 12.305/2010 (Política Nacional de Resíduos Sólidos)", url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm", descricao: "responsabilidades sobre resíduos e coleta seletiva." },
+        { titulo: "Lei nº 14.026/2020 (Novo Marco Legal do Saneamento)", url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14026.htm", descricao: "inclui a drenagem e o manejo de águas pluviais urbanas." },
+        { titulo: "Lei nº 9.605/1998 (Lei de Crimes Ambientais)", url: "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm", descricao: "base para a fiscalização do descarte irregular." },
+      ],
     };
+  },
+  methods: {
+    ampliar(src, alt, legenda) { this.ampliada = { src, alt, legenda }; },
+    fechar() { this.ampliada = null; },
+    semImagem(e, texto) {
+      const img = e.target;
+      if (img.dataset.fallback) return;
+      img.dataset.fallback = "1";
+      const t = String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#cbd5e1"/><text x="400" y="300" font-family="sans-serif" font-size="32" fill="#334155" text-anchor="middle">' + t + '</text><text x="400" y="345" font-family="sans-serif" font-size="22" fill="#475569" text-anchor="middle">imagem em breve</text></svg>';
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    },
+  },
+  mounted() {
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") this.fechar(); });
   },
 }).mount("#app");
 </script>
