@@ -15,8 +15,12 @@ from flask import Flask, abort, jsonify, request, send_from_directory
 from pymysql.cursors import DictCursor
 
 BASE = Path(__file__).resolve().parent
-UPLOADS = BASE / "uploads"
-UPLOADS.mkdir(exist_ok=True)
+
+# Pasta temporária para armazenar imagens enviadas
+import tempfile
+
+UPLOADS = Path(tempfile.gettempdir()) / "desagua-zn-uploads"
+UPLOADS.mkdir(parents=True, exist_ok=True)
 
 # Configuração do MySQL (pode ser mudada por variáveis de ambiente)
 CONFIG_DB = {
