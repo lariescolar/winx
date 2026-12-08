@@ -45,13 +45,15 @@
   </page-hero>
 
   <faixa-alerta>
-     Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.
+    ♻️ Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.
   </faixa-alerta>
 
   <main id="conteudo">
 
+    <!-- OBJETIVO DA CAMPANHA -->
     <secao id="objetivo" titulo="Objetivo da campanha" subtitulo="Por que ela existe.">
       <div class="mx-auto max-w-3xl space-y-4">
+
         <p>
           A campanha é uma ação de marketing social feita para moradores e comerciantes da Zona Norte. Ela quer incentivar o descarte correto de resíduos, mostrar como comunicar problemas aos canais certos e orientar sobre o cuidado durante as chuvas.
         </p>
@@ -59,10 +61,13 @@
         <p class="rounded-box border-l-4 border-secondary bg-base-200 p-4 italic">
           Nossa meta é conscientizar moradores e comerciantes da Zona Norte sobre o descarte correto de resíduos, incentivando atitudes sustentáveis e prevenindo problemas causados pelo lixo durante as chuvas.
         </p>
+
       </div>
     </secao>
 
+    <!-- AÇÕES -->
     <secao alt id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
+
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
         <article v-for="a in acoes" :key="a.nome" class="card border border-base-300 bg-base-100 shadow-sm">
@@ -76,45 +81,104 @@
       </div>
     </secao>
 
+    <!-- CARTAZES E FOTOS -->
     <secao id="cartazes" titulo="Cartazes e artes do Comércio" subtitulo="Materiais criados pela turma de Comércio.">
+
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
         <figure v-for="f in materiais" :key="f.src" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
-          <img :src="f.src" :alt="f.alt" loading="lazy" class="aspect-[4/3] w-full object-cover">
-          <figcaption class="p-3 text-sm texto-suave">{{ f.legenda }}</figcaption>
+
+          <img
+            :src="f.src"
+            :alt="f.alt"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          >
+
+          <figcaption class="p-3 text-sm texto-suave">
+            {{ f.legenda }}
+          </figcaption>
+
         </figure>
 
       </div>
     </secao>
 
+    <!-- MENSAGENS-CHAVE -->
     <secao alt titulo="Mensagens-chave">
+
       <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
 
         <div v-for="m in mensagens" :key="m.titulo" class="rounded-box border border-secondary bg-base-200 p-5 text-center">
-          <h3 class="font-extrabold text-primary">{{ m.titulo }}</h3>
-          <p class="mt-1 text-sm texto-suave">{{ m.texto }}</p>
+
+          <h3 class="font-extrabold text-primary">
+            {{ m.titulo }}
+          </h3>
+
+          <p class="mt-1 text-sm texto-suave">
+            {{ m.texto }}
+          </p>
+
         </div>
 
       </div>
     </secao>
 
+    <!-- SLOGANS E REDES SOCIAIS -->
     <secao id="slogans" titulo="Slogans e redes sociais" subtitulo="Frases da campanha e onde acompanhar.">
+
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
+        <!-- SLOGANS -->
         <article v-for="s in slogans" :key="s" class="card border border-base-300 bg-base-100 shadow-sm">
+
           <div class="card-body">
-            <p class="text-lg font-bold text-primary">“{{ s }}”</p>
+            <p class="text-lg font-bold text-primary">
+              “{{ s }}”
+            </p>
           </div>
+
         </article>
 
+        <!-- REDES SOCIAIS E QR CODE -->
         <article class="card border border-base-300 bg-base-100 shadow-sm">
-          <div class="card-body">
-            <span class="badge badge-secondary font-bold">REDES SOCIAIS</span>
-            <h3 class="card-title text-primary">Siga e compartilhe</h3>
+
+          <div class="card-body items-center text-center">
+
+            <span class="badge badge-secondary font-bold">
+              REDES SOCIAIS
+            </span>
+
+            <h3 class="card-title text-primary">
+              Siga e compartilhe!
+            </h3>
 
             <p class="texto-suave text-sm">
-              Instagram: @DesaguaZN<br>
-              Hashtag: #DesaguaZN
+              Acompanhe o Deságua ZN no Instagram.
+            </p>
+
+            <a
+              href="https://www.instagram.com/desaguazn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Acessar Instagram do Deságua ZN"
+            >
+
+              <img
+                src="assets/img/ft/qrcode.png"
+                alt="QR Code do Instagram Deságua ZN"
+                class="mx-auto w-48 rounded-box"
+                loading="lazy"
+              >
+
+            </a>
+
+            <p class="font-bold text-primary">
+              @DESAGUAZN
+            </p>
+
+            <p class="texto-suave text-sm">
+              #DesaguaZN
             </p>
 
           </div>
@@ -123,23 +187,40 @@
       </div>
     </secao>
 
+    <!-- COMO PARTICIPAR -->
     <secao alt id="participar" titulo="Como participar" subtitulo="Qualquer pessoa pode ajudar.">
 
       <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
         <li v-for="(p, i) in passos" :key="p.titulo" class="card border border-base-300 bg-base-100 text-center shadow-sm">
+
           <div class="card-body items-center">
-            <span class="text-4xl" aria-hidden="true">{{ p.icone }}</span>
-            <span class="badge badge-primary font-bold">Passo {{ i + 1 }}</span>
-            <h3 class="card-title text-primary text-base">{{ p.titulo }}</h3>
-            <p class="texto-suave text-sm">{{ p.texto }}</p>
+
+            <span class="text-4xl" aria-hidden="true">
+              {{ p.icone }}
+            </span>
+
+            <span class="badge badge-primary font-bold">
+              Passo {{ i + 1 }}
+            </span>
+
+            <h3 class="card-title text-primary text-base">
+              {{ p.titulo }}
+            </h3>
+
+            <p class="texto-suave text-sm">
+              {{ p.texto }}
+            </p>
+
           </div>
         </li>
 
       </ol>
 
       <p class="mt-6 text-center">
-        <a href="robo-coletor.html" class="btn btn-primary">Conhecer o Robô Coletor →</a>
+        <a href="robo-coletor.html" class="btn btn-primary">
+          Conhecer o Robô Coletor →
+        </a>
       </p>
 
     </secao>
@@ -152,7 +233,9 @@
 </div>
 
 <noscript>
-  <p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p>
+  <p class="p-6 text-center">
+    Este site precisa de JavaScript ligado para funcionar.
+  </p>
 </noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
@@ -160,9 +243,11 @@
 
 <script>
 criarApp({
+
   data() {
     return {
 
+      // AÇÕES DA CAMPANHA
       acoes: [
         {
           icone: "🪧",
@@ -196,6 +281,7 @@ criarApp({
         }
       ],
 
+      // FOTOS DA CAMPANHA
       materiais: [
         {
           src: "assets/img/ft/foto1.jpeg",
@@ -214,6 +300,7 @@ criarApp({
         }
       ],
 
+      // MENSAGENS PRINCIPAIS
       mensagens: [
         {
           titulo: "Descarte certo",
@@ -229,11 +316,13 @@ criarApp({
         }
       ],
 
+      // SLOGANS
       slogans: [
         "Água limpa, cidade consciente. O cuidado começa com você!",
         "Não deixe o lixo virar problema. Faça sua parte pelo Deságua ZN!"
       ],
 
+      // PASSOS PARA PARTICIPAR
       passos: [
         {
           icone: "👀",
@@ -258,7 +347,8 @@ criarApp({
       ]
 
     };
-  },
+  }
+
 }).mount("#app");
 </script>
 
