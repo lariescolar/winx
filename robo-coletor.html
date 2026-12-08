@@ -6,33 +6,36 @@
   <title>Robô Coletor | Deságua ZN</title>
   <meta name="description" content="Protótipo demonstrativo de embarcação coletora de resíduos flutuantes: robótica e sustentabilidade.">
   <meta name="theme-color" content="#0b4f96">
-  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+
   <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
   <link rel="icon" href="assets/img/index/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Nossos temas azuis (cores da logo) -->
   <link rel="stylesheet" href="assets/css/tema.css">
 </head>
 <body class="min-h-screen">
 
-<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
 <div id="app" v-cloak>
 
   <site-navbar ativo="robo"></site-navbar>
 
   <page-hero titulo="Robô" destaque="Coletor">
     <p>Um protótipo em escala reduzida de embarcação que recolhe resíduos flutuantes, unindo robótica, sustentabilidade e educação ambiental.</p>
-    <a href="#como" class="btn btn-primary">Como funciona</a>
+    <a href="#o-que-e" class="btn btn-primary">Conhecer o robô</a>
     <template #emblema><div class="banner-agua grid size-40 place-items-center rounded-full border-4 border-secondary text-7xl lg:size-56 lg:text-8xl" aria-hidden="true">🤖</div></template>
   </page-hero>
 
-  <faixa-alerta>🧪 Demonstração em tanque ou piscina de teste, com resíduos limpos e seguros.</faixa-alerta>
+  <faixa-alerta>Demonstração em tanque ou piscina de teste, com resíduos limpos e seguros.</faixa-alerta>
 
   <main id="conteudo">
-    <secao id="como" titulo="Como o protótipo funciona" subtitulo="Inspirado em modelos de “river cleaning boat”.">
+
+    <secao id="o-que-e" titulo="O que é o robô" subtitulo="Inspirado em modelos de “river cleaning boat”.">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <p>O Robô Coletor é um protótipo em escala reduzida de uma embarcação controlada à distância que recolhe resíduos flutuantes. Ele une robótica, sustentabilidade e educação ambiental.</p>
+        <p class="rounded-box border-l-4 border-secondary bg-base-200 p-4 italic">Sua função é demonstrar uma possibilidade de tecnologia aplicada à retirada de resíduos e despertar a consciência ambiental.</p>
+      </div>
+      <h3 class="mt-10 mb-4 text-center text-xl font-bold text-primary">Peças principais</h3>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <article v-for="p in pecas" :key="p.nome" class="card border border-base-300 bg-base-100 shadow-sm">
           <div class="card-body">
@@ -44,14 +47,57 @@
       </div>
     </secao>
 
+    <secao alt id="como" titulo="Como funciona" subtitulo="O caminho do resíduo, passo a passo.">
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <li v-for="(p, i) in passos" :key="p.titulo" class="card border border-base-300 bg-base-100 text-center shadow-sm">
+          <div class="card-body items-center">
+            <span class="text-4xl" aria-hidden="true">{{ p.icone }}</span>
+            <span class="badge badge-primary font-bold">Passo {{ i + 1 }}</span>
+            <h3 class="card-title text-primary text-base">{{ p.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ p.texto }}</p>
+          </div>
+        </li>
+      </ol>
+    </secao>
+
+    <secao id="materiais" titulo="Materiais e custo" subtitulo="O que usamos para construir o protótipo.">
+      <div class="mx-auto max-w-3xl overflow-x-auto rounded-box border border-base-300">
+        <table class="table">
+          <thead>
+            <tr><th>Material</th><th>Qtd.</th><th class="text-right">Custo (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="m in materiais" :key="m.nome">
+              <td>{{ m.nome }}</td><td>{{ m.qtd }}</td><td class="text-right">{{ m.custo }}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="font-bold"><td colspan="2">Total</td><td class="text-right">[total]</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </secao>
+
     <secao alt titulo="Etapas de construção" subtitulo="Começamos simples e só evoluímos depois de validar cada etapa.">
       <ul class="steps steps-vertical mx-auto w-full max-w-md">
         <li v-for="(e, i) in etapas" :key="e" class="step" :class="i < 2 ? 'step-primary' : ''">{{ e }}</li>
       </ul>
-      <p class="mx-auto mt-8 max-w-2xl text-center text-sm texto-suave">Opcional: depois de validar flutuação, estabilidade e movimentação, acrescentar uma pequena esteira transportadora que leve os resíduos até o compartimento interno.</p>
     </secao>
 
-    <secao titulo="O que o robô NÃO é">
+    <secao id="galeria" titulo="Galeria da montagem" subtitulo="Fotos e vídeo dos testes.">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <figure v-for="f in fotos" :key="f.src" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+          <img :src="f.src" :alt="f.alt" loading="lazy" class="aspect-[4/3] w-full object-cover">
+          <figcaption class="p-3 text-sm texto-suave">{{ f.legenda }}</figcaption>
+        </figure>
+      </div>
+      <video controls preload="metadata" class="mx-auto mt-6 w-full max-w-3xl rounded-box">
+        <source src="assets/video/robo/prototipo.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+    </secao>
+
+    <secao alt titulo="O que o robô NÃO é">
       <div role="alert" class="alert alert-warning alert-soft mx-auto max-w-3xl items-start">
         <div class="space-y-2 text-sm">
           <p><b>Não é solução para alagamentos.</b> Ele não desobstrui galerias, não limpa lagoas públicas e não substitui obras, fiscalização ou manutenção profissional.</p>
@@ -60,15 +106,19 @@
       </div>
     </secao>
 
-    <secao alt titulo="Galeria da montagem" subtitulo="Fotos e vídeos dos testes.">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Troque a div por <img src="assets/img/robo/foto1.jpg" alt="Descrição da foto"> -->
-        <figure v-for="n in 3" :key="n" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
-          <div class="banner-agua grid aspect-[4/3] place-items-center texto-suave">📷 foto {{ n }}</div>
-          <figcaption class="p-3 text-sm texto-suave">Legenda da foto {{ n }}</figcaption>
-        </figure>
+    <secao id="proximos-passos" titulo="Próximos passos" subtitulo="O que vem depois do protótipo.">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="c in proximos" :key="c.titulo" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge font-bold" :class="c.badge">{{ c.etiqueta }}</span>
+            <h3 class="card-title text-primary">{{ c.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ c.texto }}</p>
+          </div>
+        </article>
       </div>
+      <p class="mt-6 text-center"><a href="campanha.html" class="btn btn-primary">Ver a campanha →</a></p>
     </secao>
+
   </main>
 
   <site-footer></site-footer>
@@ -91,7 +141,32 @@ criarApp({
         { icone: "↗️", nome: "Estrutura frontal", texto: "Direciona os resíduos flutuantes para dentro da área de coleta." },
         { icone: "🧺", nome: "Rede ou compartimento", texto: "Guarda o que foi recolhido. Começamos com uma rede frontal." },
       ],
+      passos: [
+        { icone: "🔌", titulo: "Liga", texto: "O barco é ligado e posto na água do tanque de teste." },
+        { icone: "🎮", titulo: "Conduz", texto: "A pessoa dirige à distância com o controle remoto." },
+        { icone: "⚙️", titulo: "Avança", texto: "Os motores elétricos movem o barco até os resíduos." },
+        { icone: "↗️", titulo: "Direciona", texto: "A estrutura frontal guia os resíduos flutuantes para a área de coleta." },
+        { icone: "🧺", titulo: "Guarda", texto: "A rede ou o compartimento guarda o que foi recolhido." },
+      ],
+      materiais: [
+        { nome: "Flutuadores", qtd: 2, custo: "[0,00]" },
+        { nome: "Plataforma leve", qtd: "[ ]", custo: "[0,00]" },
+        { nome: "Motores elétricos", qtd: "[ ]", custo: "[0,00]" },
+        { nome: "Controle remoto e receptor", qtd: "[ ]", custo: "[0,00]" },
+        { nome: "Estrutura frontal", qtd: "[ ]", custo: "[0,00]" },
+        { nome: "Rede coletora", qtd: "[ ]", custo: "[0,00]" },
+      ],
       etapas: ["Planejar e listar materiais", "Montar flutuadores e plataforma", "Testar flutuação e estabilidade", "Instalar motores e controle", "Adicionar rede coletora", "Demonstrar no tanque"],
+      fotos: [
+        { src: "assets/img/robo/foto1.jpg", alt: "Protótipo do Robô Coletor", legenda: "Protótipo montado" },
+        { src: "assets/img/robo/foto2.jpg", alt: "Montagem dos flutuadores e da plataforma", legenda: "Montagem" },
+        { src: "assets/img/robo/foto3.jpg", alt: "Teste do robô no tanque", legenda: "Teste no tanque" },
+      ],
+      proximos: [
+        { etiqueta: "OPCIONAL", badge: "badge-primary", titulo: "Esteira transportadora", texto: "Depois de validar flutuação, estabilidade e movimentação, acrescentar uma pequena esteira que leve os resíduos até o compartimento interno." },
+        { etiqueta: "TESTE", badge: "badge-secondary", titulo: "[Novos testes]", texto: "[Ex.: testar com mais resíduos ou em outra posição da rede.]" },
+        { etiqueta: "MELHORIA", badge: "badge-accent", titulo: "[Melhoria]", texto: "[Ex.: reduzir custo ou melhorar a autonomia.]" },
+      ],
     };
   },
 }).mount("#app");
