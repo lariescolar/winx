@@ -1,49 +1,243 @@
-# Quando a Cidade Transborda — Deságua ZN
+# 🌊 Deságua ZN — Zona Norte em Alerta
 
-Apresentação inicial de subtema, problema e solução referentes aos alagamentos urbanos na Zona Norte de Natal/RN. Projeto em desenvolvimento.
+Projeto educacional desenvolvido no IFRN Campus Natal — Zona Norte, para abordar os alagamentos urbanos na Zona Norte de Natal/RN e conscientizar a população sobre suas causas, consequências e possíveis formas de prevenção.
 
-## Definição do Projeto
+O projeto reúne informação, tecnologia e educação ambiental por meio de um site informativo, um mapa colaborativo demonstrativo, uma campanha de conscientização e um protótipo de robô coletor de resíduos flutuantes.
 
-- **Subtema:** Alagamentos urbanos na Zona Norte de Natal/RN abordados como um problema socioambiental de responsabilidade compartilhada, e não apenas como um evento climático isolado.
-- **Problema:** A ocorrência frequente de alagamentos e transtornos associados às chuvas afeta diretamente a rotina da Zona Norte de Natal.
-  - **Causas estruturais:** O problema é agravado pela impermeabilização excessiva do solo (que reduz a infiltração da água), infraestrutura de drenagem subdimensionada ou obstruída, ocupação de áreas sensíveis e o descarte irregular de resíduos sólidos.
-  - **Impactos:** Esses fatores causam interrupções na mobilidade (dificultando acesso ao trabalho, saúde e educação), riscos à segurança (crateras ocultas, fiação exposta), prejuízos materiais e econômicos para o comércio local, e exposição a doenças por contato com água contaminada. Somado a isso, os relatos dos moradores ficam dispersos, faltando um canal comunitário organizado para visualizar as ocorrências e acompanhar as providências.
-- **Solução:** O enfrentamento exige articulação entre a infraestrutura do Estado e a conservação por parte da sociedade civil. Como intervenção do projeto, desenvolveremos três ações práticas:
-  1. **Site e Mapa Colaborativo:** Uma plataforma web responsiva onde a população poderá registrar ocorrências categorizadas (alagamentos, bueiros obstruídos, erosões), criando um banco de dados visual para monitoramento comunitário.
-  2. **Campanha de Marketing Social:** Ações de conscientização para moradores e lojistas (incluindo o selo "Comércio parceiro"), utilizando materiais educativos sobre o descarte correto de resíduos e a prevenção de transtornos.
-  3. **Protótipo de Robô Coletor:** Construção de uma embarcação demonstrativa em escala reduzida, operada por controle remoto, para coleta de resíduos flutuantes em ambiente controlado, unindo robótica e educação ambiental.
+---
 
-## Entregas Iniciais (Páginas previstas)
+## 📌 Sobre o projeto
+
+Os alagamentos urbanos são problemas socioambientais que afetam a mobilidade, a segurança, o comércio e a qualidade de vida dos moradores.
+
+Entre os fatores que contribuem para esse problema estão:
+
+- Descarte irregular de resíduos sólidos;
+- Obstrução de bueiros e sistemas de drenagem;
+- Impermeabilização excessiva do solo;
+- Ocupação de áreas sensíveis;
+- Problemas na infraestrutura de drenagem.
+
+O Deságua ZN busca informar a comunidade e apresentar iniciativas que incentivem a participação coletiva na prevenção desses problemas.
+
+## 🎯 Objetivos
+
+- Conscientizar moradores sobre o descarte correto de resíduos;
+- Apresentar informações sobre alagamentos e seus impactos;
+- Disponibilizar um mapa demonstrativo para registrar ocorrências;
+- Incentivar a participação da comunidade;
+- Divulgar ações de educação ambiental;
+- Apresentar um protótipo tecnológico voltado à coleta de resíduos flutuantes.
+
+## 🖥️ Páginas do site
 
 | Página | Descrição |
 |---|---|
-| Home / Mapa | Mapa interativo e formulário para os moradores registrarem pontos críticos |
-| Campanha | Materiais de conscientização sobre descarte correto de resíduos |
-| Robô Coletor | Apresentação do protótipo de embarcação coletora |
+| **Início** | Apresentação do projeto e acesso às principais áreas do site. |
+| **Problemas** | Explicação dos alagamentos, suas causas e consequências. |
+| **Soluções** | Apresentação das propostas desenvolvidas pelo projeto. |
+| **Mapa** | Mapa interativo demonstrativo para registrar e visualizar ocorrências. |
+| **Campanha** | Materiais educativos, mensagens de conscientização e divulgação nas redes sociais. |
+| **Robô Coletor** | Apresentação do protótipo, funcionamento, materiais, custos, etapas de construção e galeria. |
+| **Equipe** | Apresentação do projeto, integrantes, disciplinas e professores orientadores. |
 
-## Tecnologias e Identidade Visual
+## 🗺️ Mapa colaborativo
 
-- **Tailwind CSS** (v4, via CDN): layout e utilitários.
-- **DaisyUI** (v5, via CDN): componentes prontos (menu, cards, abas, alertas, perguntas frequentes).
-- **Vue.js** (v3, via CDN): componentes compartilhados (menu, rodapé, acessibilidade, banner), listas com `v-for` e o formulário do mapa.
-- **Leaflet + OpenStreetMap**: mapa da página "Mapa".
-- **Paleta** (tirada da logo): azul `#0B4F96` e verde-água `#0A9D9B`, com tema claro, escuro e de alto contraste (`assets/css/tema.css`).
-- **Acessibilidade**: tema claro/escuro, alto contraste, tamanho da letra, navegação por teclado e link "Ir para o conteúdo".
+A página do mapa utiliza Leaflet e OpenStreetMap para apresentar a região de Natal/RN.
 
-Veja `COMO-USAR.md` para criar páginas novas.
+Na versão atual, permite:
 
-## Organização do trabalho
+- Visualizar o mapa interativo;
+- Selecionar um ponto no mapa;
+- Escolher a categoria e o bairro da ocorrência;
+- Informar uma descrição;
+- Adicionar uma foto;
+- Visualizar os registros realizados;
+- Filtrar ocorrências por categoria;
+- Remover registros e limpar os dados salvos no navegador.
 
-- As demandas de Subtema, Problema e Solução foram definidas com base na Proposta Temática do projeto.
-- Tudo documentado no Github do Grupo conforme orientação do professor.
+**Observação:** nesta versão, os registros são armazenados no `localStorage` do navegador. O projeto também possui uma estrutura de API em Flask e banco MySQL, mas a página do mapa ainda não está integrada a essa API.
 
-## Equipe
+## 🤖 Robô Coletor
 
-| Guilda | Componentes |
+O Robô Coletor é um protótipo em escala reduzida de uma embarcação controlada remotamente, desenvolvido como demonstração de uma possibilidade de tecnologia aplicada à retirada de resíduos flutuantes.
+
+A página apresenta:
+
+- Peças principais do protótipo;
+- Explicação do funcionamento;
+- Materiais necessários;
+- Estimativa de custos;
+- Etapas de construção;
+- Fotografias da montagem;
+- Vídeo demonstrativo;
+- Possíveis melhorias futuras.
+
+O protótipo tem finalidade educativa e demonstrativa, com testes em ambiente controlado.
+
+## 📢 Campanha de conscientização
+
+A campanha do Deságua ZN busca incentivar atitudes sustentáveis entre moradores e comerciantes da Zona Norte.
+
+As ações incluem:
+
+- Divulgação de cartazes e materiais educativos;
+- Publicações nas redes sociais;
+- Uso de QR Code para acesso ao Instagram;
+- Orientações sobre o descarte correto de resíduos;
+- Incentivo à participação da comunidade.
+
+**Instagram:** @DesaguaZN
+
+**Hashtag:** #DesaguaZN
+
+## ♿ Acessibilidade
+
+O site possui recursos de acessibilidade disponíveis em todas as páginas:
+
+- Alternância entre tema claro e escuro;
+- Opção de alto contraste;
+- Aumento e diminuição do tamanho da fonte;
+- Navegação por teclado;
+- Link para ir diretamente ao conteúdo;
+- Textos alternativos nas imagens.
+
+As preferências de acessibilidade são armazenadas no navegador por meio do `localStorage`.
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Utilização |
 |---|---|
-| _Distrito Titã_ | _Membros da guilda_ |
-| _Geo-lufa_ | _Membros da guilda_ |
+| HTML5 | Estrutura das páginas. |
+| CSS3 | Estilização personalizada. |
+| Tailwind CSS 4 | Layout e organização dos elementos. |
+| DaisyUI 5 | Componentes visuais, como cards, botões, tabelas e alertas. |
+| JavaScript | Interações e funcionalidades do site. |
+| Vue.js 3 | Componentes compartilhados e renderização dinâmica. |
+| Leaflet | Exibição do mapa interativo. |
+| OpenStreetMap | Dados cartográficos do mapa. |
+| Python | Desenvolvimento do servidor. |
+| Flask | Criação das rotas e da API. |
+| MySQL | Estrutura de banco de dados preparada para os registros. |
+| PyMySQL | Comunicação entre Python e MySQL. |
 
-## Créditos
+## 📁 Organização dos arquivos
 
-Mundo Encantado da Geografia (MEG) — Evento Interligando Saberes (IFRN).
+```text
+winx/
+│
+├── assets/
+│   ├── css/
+│   │   └── tema.css
+│   │
+│   ├── js/
+│   │   └── app.js
+│   │
+│   └── img/
+│       ├── equipe/
+│       ├── ft/
+│       ├── index/
+│       ├── professores/
+│       └── solucoes/
+│
+├── index.html
+├── problema.html
+├── solucoes.html
+├── mapa.html
+├── campanha.html
+├── robo-coletor.html
+├── equipe.html
+├── modelo.html
+│
+├── app.py
+├── banco.sql
+├── requirements.txt
+├── COMO-USAR.md
+└── README.md
+```
+
+## ▶️ Como executar o projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+### 2. Entrar na pasta
+
+```bash
+cd winx
+```
+
+### 3. Abrir o site
+
+As páginas HTML podem ser abertas diretamente no navegador. É necessário ter conexão com a internet para carregar as bibliotecas disponibilizadas por CDN.
+
+### 4. Executar o servidor Flask
+
+Para utilizar o servidor e as rotas da API:
+
+Instale as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure o banco de dados MySQL utilizando o arquivo `banco.sql`:
+
+```bash
+mysql -u root -p < banco.sql
+```
+
+Configure as variáveis de ambiente, caso necessário:
+
+- `DB_HOST`: endereço do servidor MySQL;
+- `DB_PORT`: porta do MySQL;
+- `DB_USER`: usuário do banco;
+- `DB_PASSWORD`: senha do banco;
+- `DB_NAME`: nome do banco de dados.
+
+O nome padrão do banco é `desagua_zn`.
+
+Inicie o servidor:
+
+```bash
+python app.py
+```
+
+A aplicação ficará disponível em:
+
+```text
+http://127.0.0.1:5000
+```
+
+**Importante:** o servidor Flask disponibiliza as rotas da API e os arquivos do projeto. A integração da página do mapa com a API ainda precisa ser realizada.
+
+## 👥 Equipe
+
+Projeto desenvolvido pelas guildas:
+
+- **Geo-Lufa**
+- **Distrito Titã**
+
+Com participação de estudantes e orientação dos professores do IFRN Campus Natal — Zona Norte.
+
+## 🎓 Instituição e evento
+
+**Instituição:** Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN) — Campus Natal Zona Norte.
+
+**Evento:** Mundo Encantado da Geografia (MEG) — Interligando Saberes.
+
+## ⚠️ Aviso
+
+O Deságua ZN é um projeto educacional e não representa um canal oficial de atendimento, emergência ou solicitação de serviços públicos.
+
+Em situações de emergência:
+
+- **Bombeiros:** 193
+- **Defesa Civil:** 199
+
+---
+
+**Deságua ZN — Água limpa, cidade consciente. O cuidado começa com você!**
