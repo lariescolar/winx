@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="desagua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problemas e Causas | Deságua ZN</title>
+  <meta name="description" content="Conheça o contexto, as causas e as consequências dos alagamentos urbanos na Zona Norte de Natal/RN.">
+  <meta name="theme-color" content="#0b4f96">
+
+  <!-- Aplica tema, contraste e tamanho da letra -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+
+  <link rel="icon" href="assets/img/index/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tema.css">
+</head>
+
+<body class="min-h-screen">
+
+<div id="app" v-cloak>
+
+  <site-navbar ativo="problema"></site-navbar>
+
+  <page-hero titulo="Problemas" destaque="e Causas">
+    <p>Entenda por que os alagamentos acontecem e como eles afetam a vida dos moradores da Zona Norte de Natal.</p>
+    <a href="#contexto" class="btn btn-primary">Conheça o problema</a>
+  </page-hero>
+
+  <faixa-alerta>
+    Os alagamentos são um problema socioambiental que envolve fatores naturais, infraestrutura urbana e responsabilidade compartilhada.
+  </faixa-alerta>
+
+  <main id="conteudo">
+
+    <!-- SEÇÃO 1: CONTEXTO E HISTÓRIA -->
+    <secao id="contexto" titulo="Contexto e história da Zona Norte" subtitulo="O crescimento urbano e os desafios da região">
+      <div class="mx-auto max-w-3xl space-y-4">
+
+        <p>
+          A Zona Norte de Natal passou por um intenso processo de expansão urbana a partir da década de 1970. Esse crescimento esteve relacionado à implantação do Distrito Industrial de Natal (DIN), à construção de conjuntos habitacionais e à formação de novos loteamentos.
+        </p>
+
+        <p>
+          Com a expansão da região, aumentou também a necessidade de infraestrutura e serviços urbanos capazes de acompanhar o crescimento da população. Entre esses serviços estão a drenagem das águas da chuva, a conservação das vias e a coleta adequada de resíduos.
+        </p>
+
+        <p>
+          Atualmente, a Zona Norte reúne bairros com características diferentes. Por isso, os alagamentos não acontecem da mesma forma em todos os lugares, e cada ponto precisa ser observado considerando suas condições específicas.
+        </p>
+
+        <div class="rounded-box border-l-4 border-secondary bg-base-200 p-4">
+          <p class="mt-2 italic">
+            Compreender a formação e o crescimento da região ajuda a perceber como a ocupação do espaço urbano está relacionada aos desafios ambientais enfrentados atualmente.
+          </p>
+        </div>
+
+      </div>
+    </secao>
+
+    <!-- SEÇÃO 2: A PROBLEMÁTICA -->
+    <secao alt titulo="A problemática" subtitulo="Três fatores que podem agravar os alagamentos">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <article v-for="c in causas" :key="c.titulo"
+          class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ c.icone }}</span>
+            <span class="badge font-bold" :class="c.badge">{{ c.etiqueta }}</span>
+            <h3 class="card-title text-primary">{{ c.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ c.texto }}</p>
+          </div>
+        </article>
+
+      </div>
+    </secao>
+
+    <!-- SEÇÃO 3: CONSEQUÊNCIAS -->
+    <secao titulo="Consequências dos alagamentos" subtitulo="Os impactos vão além do momento da chuva e atingem diferentes áreas da vida urbana.">
+      <div class="grid gap-5 md:grid-cols-3">
+
+        <article v-for="c in consequencias" :key="c.titulo"
+          class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ c.icone }}</span>
+            <span class="badge font-bold" :class="c.badge">{{ c.etiqueta }}</span>
+            <h3 class="card-title text-primary">{{ c.titulo }}</h3>
+            <ul class="list-disc space-y-2 pl-5 text-sm texto-suave">
+              <li v-for="item in c.itens" :key="item">{{ item }}</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </secao>
+
+    <!-- SEÇÃO 4: CONCEITOS TÉCNICOS -->
+    <secao alt titulo="Conceitos técnicos" subtitulo="Processos naturais relacionados ao solo e à ação da água">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <article v-for="c in conceitos" :key="c.titulo"
+          class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ c.icone }}</span>
+            <h3 class="card-title text-primary">{{ c.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ c.texto }}</p>
+            <div class="mt-auto rounded-box bg-base-200 p-3 text-sm">
+              <strong>Relação com o ambiente:</strong>
+              <p class="mt-1 texto-suave">{{ c.relacao }}</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </secao>
+
+    <!-- SEÇÃO 5: REFLEXÃO FINAL -->
+    <secao titulo="Reflexão final" subtitulo="Pensar na cidade também é pensar em responsabilidade e participação">
+      <div class="mx-auto max-w-3xl space-y-4">
+
+        <div class="rounded-box border border-secondary bg-base-100 p-6">
+          <p>
+            Os alagamentos na Zona Norte de Natal mostram que os problemas urbanos precisam ser analisados de diferentes formas. A chuva é um fator importante, mas as condições de drenagem, a ocupação do solo, a manutenção dos espaços públicos e o descarte de resíduos também influenciam a situação.
+          </p>
+
+          <p class="mt-3">
+            O poder público tem a responsabilidade de garantir a infraestrutura e os serviços necessários. A população pode colaborar com o cuidado dos espaços e a comunicação dos problemas, enquanto projetos como o Deságua ZN ajudam a informar, conscientizar e organizar os registros da comunidade.
+          </p>
+
+          <p class="mt-3 font-semibold text-primary">
+            Cuidar da cidade é uma responsabilidade compartilhada. Com informação, participação e ações adequadas, é possível contribuir para uma Zona Norte mais segura e preparada para enfrentar os períodos de chuva.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <a href="solucoes.html" class="btn btn-primary">
+            Conheça as soluções propostas
+          </a>
+        </div>
+
+      </div>
+    </secao>
+
+    <!-- SEÇÃO 6: FONTES -->
+    <secao alt titulo="Fontes de pesquisa" subtitulo="Materiais utilizados na elaboração desta página">
+      <ul class="mx-auto max-w-3xl list-disc space-y-3 pl-5 text-sm texto-suave">
+
+        <li>
+          NATAL (Município). Lei Complementar nº 124/2011 — Plano Diretor de Drenagem e Manejo de Águas Pluviais do Município do Natal.
+        </li>
+
+        <li>
+          NATAL (Município). Plano Municipal de Saneamento Básico de Natal: relatório síntese.
+        </li>
+
+        <li>
+          UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE (UFRN). Pesquisa sobre a formação e a expansão urbana da Zona Norte de Natal.
+          <a href="https://repositorio.ufrn.br/bitstream/123456789/18872/1/RosaMRL.pdf"
+            target="_blank" rel="noopener noreferrer" class="link link-primary">
+            Consultar pesquisa
+          </a>.
+        </li>
+
+        <li>
+          SERVIÇO GEOLÓGICO DO BRASIL (SGB). Intemperismo e Erosão.
+          <a href="https://sgbeduca.sgb.gov.br/jovens_geociencias_intemperismo_erosao.html"
+            target="_blank" rel="noopener noreferrer" class="link link-primary">
+            Consultar material
+          </a>.
+        </li>
+
+        <li>
+          INSTITUTO MINEIRO DE GESTÃO DAS ÁGUAS (IGAM). Tesauro de Meio Ambiente e Recursos Hídricos: Lixiviação.
+          <a href="https://sistemas.meioambiente.mg.gov.br/tesauro/vocab/index.php?%2Flixiviacao=&tema=247"
+            target="_blank" rel="noopener noreferrer" class="link link-primary">
+            Consultar definição
+          </a>.
+        </li>
+
+        <li>
+          GEOTITÃS. Problemática e Soluções — Projeto Deságua ZN, 2026.
+        </li>
+
+      </ul>
+    </secao>
+
+  </main>
+
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+
+</div>
+
+<noscript>
+  <p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p>
+</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+criarApp({
+  data() {
+    return {
+
+      causas: [
+        {
+          icone: "🏗️",
+          etiqueta: "INFRAESTRUTURA",
+          badge: "badge-primary",
+          titulo: "Infraestrutura falha",
+          texto: "Galerias pluviais, bocas de lobo e canais podem ter capacidade insuficiente, problemas de conservação ou obstruções, dificultando o escoamento da água."
+        },
+        {
+          icone: "🗑️",
+          etiqueta: "RESÍDUOS SÓLIDOS",
+          badge: "badge-secondary",
+          titulo: "Descarte inadequado",
+          texto: "O lixo e o entulho descartados irregularmente podem obstruir bocas de lobo e canais, agravando os alagamentos, mesmo quando não são a causa original."
+        },
+        {
+          icone: "🧱",
+          etiqueta: "SOLO",
+          badge: "badge-accent",
+          titulo: "Impermeabilização",
+          texto: "A pavimentação, os calçamentos e as construções reduzem a infiltração natural da água no solo, aumentando o volume que escoa pela superfície."
+        }
+      ],
+
+      consequencias: [
+        {
+          icone: "⚠️",
+          etiqueta: "RISCOS E DANOS",
+          badge: "badge-error",
+          titulo: "Segurança e mobilidade",
+          itens: [
+            "Dificuldade de circulação de pedestres e veículos.",
+            "Risco de quedas em buracos e crateras escondidos pela água.",
+            "Possibilidade de contato com fiação exposta e correntezas.",
+            "Danos a veículos, móveis e estruturas."
+          ]
+        },
+        {
+          icone: "🩺",
+          etiqueta: "SAÚDE PÚBLICA",
+          badge: "badge-warning",
+          titulo: "Saúde dos moradores",
+          itens: [
+            "Exposição à água potencialmente contaminada.",
+            "Possível proliferação de vetores de doenças em água parada.",
+            "Dificuldade de acesso às unidades de saúde.",
+            "Riscos relacionados às condições inadequadas de saneamento."
+          ]
+        },
+        {
+          icone: "🏘️",
+          etiqueta: "IMPACTO SOCIAL",
+          badge: "badge-success",
+          titulo: "Rotina e economia",
+          itens: [
+            "Dificuldade de acesso ao trabalho e à escola.",
+            "Prejuízos aos comerciantes e moradores.",
+            "Redução do movimento nos estabelecimentos.",
+            "Descrédito nos canais públicos quando os problemas não são resolvidos."
+          ]
+        }
+      ],
+
+      conceitos: [
+        {
+          icone: "💧",
+          titulo: "Lixiviação",
+          texto: "É o processo em que a água que atravessa o solo transporta substâncias dissolvidas, como minerais e nutrientes, para camadas mais profundas.",
+          relacao: "Pode contribuir para o transporte de substâncias pelo solo e, em determinadas condições, alcançar águas subterrâneas."
+        },
+        {
+          icone: "🪨",
+          titulo: "Intemperismo",
+          texto: "É o conjunto de processos físicos, químicos e biológicos que provocam a desagregação e a decomposição das rochas expostas na superfície terrestre.",
+          relacao: "Participa da formação do solo e da transformação dos materiais que compõem a superfície terrestre."
+        },
+        {
+          icone: "⛰️",
+          titulo: "Erosão",
+          texto: "É o processo de remoção e transporte de partículas do solo e fragmentos de rochas pela ação da água, do vento e de outros agentes naturais.",
+          relacao: "A água da chuva pode provocar erosão, contribuindo para o desgaste do terreno e o surgimento ou agravamento de danos em áreas urbanas."
+        }
+      ]
+
+    };
+  },
+}).mount("#app");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* ===== TEMA — Deságua ZN / Zona Norte em Alerta =====
+   Paleta tirada da logo: azul #0B4F96 e verde-água #0A9D9B.
+   Aqui ficam só os TEMAS do DaisyUI (variáveis de cor) e uns poucos ajustes.
+   Todo o resto do visual vem das classes do Tailwind e do DaisyUI nas páginas.
+
+   O tema é trocado pelo atributo data-theme no <html> (feito em assets/js/app.js):
+     desagua           -> claro
+     desagua-escuro    -> escuro
+     desagua-contraste -> alto contraste (preto, amarelo e ciano)
+*/
+
+[data-theme="desagua"]{
+  color-scheme:light;
+  --color-base-100:#ffffff; --color-base-200:#f1f7fc; --color-base-300:#d9e7f3; --color-base-content:#0b2a45;
+  --color-primary:#0b4f96;  --color-primary-content:#ffffff;
+  --color-secondary:#0a7f7c;--color-secondary-content:#ffffff;
+  --color-accent:#f5b700;   --color-accent-content:#1f1700;
+  --color-neutral:#0b2a45;  --color-neutral-content:#eef6fb;
+  --color-info:#1f6fc4;     --color-info-content:#ffffff;
+  --color-success:#16884a;  --color-success-content:#ffffff;
+  --color-warning:#f5b700;  --color-warning-content:#1f1700;
+  --color-error:#c0262c;    --color-error-content:#ffffff;
+  --radius-selector:1rem; --radius-field:.75rem; --radius-box:1rem;
+  --size-selector:.25rem; --size-field:.25rem; --border:1px; --depth:1; --noise:0;
+}
+
+[data-theme="desagua-escuro"]{
+  color-scheme:dark;
+  --color-base-100:#08131f; --color-base-200:#0f2133; --color-base-300:#1b3650; --color-base-content:#eef6fb;
+  --color-primary:#4a90e2;  --color-primary-content:#04121c;
+  --color-secondary:#2fc4c0;--color-secondary-content:#04121c;
+  --color-accent:#f5c518;   --color-accent-content:#1f1700;
+  --color-neutral:#0f2133;  --color-neutral-content:#eef6fb;
+  --color-info:#5aa9f0;     --color-info-content:#04121c;
+  --color-success:#2ecc71;  --color-success-content:#04121c;
+  --color-warning:#f5c518;  --color-warning-content:#1f1700;
+  --color-error:#ff6b70;    --color-error-content:#1c0506;
+  --radius-selector:1rem; --radius-field:.75rem; --radius-box:1rem;
+  --size-selector:.25rem; --size-field:.25rem; --border:1px; --depth:1; --noise:0;
+}
+
+[data-theme="desagua-contraste"]{
+  color-scheme:dark;
+  --color-base-100:#000000; --color-base-200:#000000; --color-base-300:#ffffff; --color-base-content:#ffffff;
+  --color-primary:#ffff00;  --color-primary-content:#000000;
+  --color-secondary:#00ffff;--color-secondary-content:#000000;
+  --color-accent:#ffffff;   --color-accent-content:#000000;
+  --color-neutral:#000000;  --color-neutral-content:#ffffff;
+  --color-info:#00ffff;     --color-info-content:#000000;
+  --color-success:#00ff66;  --color-success-content:#000000;
+  --color-warning:#ffff00;  --color-warning-content:#000000;
+  --color-error:#ff6b6b;    --color-error-content:#000000;
+  --radius-selector:.5rem; --radius-field:.5rem; --radius-box:.5rem;
+  --size-selector:.25rem; --size-field:.25rem; --border:2px; --depth:0; --noise:0;
+}
+[data-theme="desagua-contraste"] .card,
+[data-theme="desagua-contraste"] .alert,
+[data-theme="desagua-contraste"] .navbar,
+[data-theme="desagua-contraste"] .collapse{border:2px solid #fff}
+
+/* ----- Classes de cor do tema (garantem as cores mesmo se o CDN do Tailwind
+         não gerar utilitários para os nomes do DaisyUI) ----- */
+.bg-base-100{background-color:var(--color-base-100)}
+.bg-base-200{background-color:var(--color-base-200)}
+.bg-base-300{background-color:var(--color-base-300)}
+.bg-primary{background-color:var(--color-primary)}
+.bg-secondary{background-color:var(--color-secondary)}
+.bg-accent{background-color:var(--color-accent)}
+.bg-neutral{background-color:var(--color-neutral)}
+.text-base-content{color:var(--color-base-content)}
+.text-primary{color:var(--color-primary)}
+.text-secondary{color:var(--color-secondary)}
+.text-primary-content{color:var(--color-primary-content)}
+.text-neutral-content{color:var(--color-neutral-content)}
+.text-error{color:var(--color-error)}
+.border-primary{border-color:var(--color-primary)}
+.border-secondary{border-color:var(--color-secondary)}
+.border-base-300{border-color:var(--color-base-300)}
+.texto-suave{color:color-mix(in oklab,var(--color-base-content) 72%,transparent)}
+
+/* ----- Visual do projeto ----- */
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,ui-sans-serif,system-ui,Arial,sans-serif;
+  background-color:var(--color-base-100);
+  background-image:radial-gradient(color-mix(in oklab,var(--color-base-content) 8%,transparent) 1px,transparent 1px);
+  background-size:40px 40px;
+  color:var(--color-base-content);
+  transition:background-color .3s,color .3s;
+}
+[v-cloak]{display:none}
+
+.banner-agua{background:linear-gradient(135deg,
+  color-mix(in oklab,var(--color-primary) 16%,var(--color-base-100)),
+  color-mix(in oklab,var(--color-secondary) 16%,var(--color-base-100)))}
+.faixa-agua{background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));color:var(--color-primary-content)}
+[data-theme="desagua-escuro"] .faixa-agua{color:#04121c}
+[data-theme="desagua-contraste"] .faixa-agua{background:#000;color:#ffff00;border-block:2px solid #fff}
+.marca-risquinho i{display:block;width:2rem;height:.25rem;border-radius:.25rem;background:var(--color-secondary)}
+.marca-risquinho i+i{background:var(--color-primary)}
+.logo-redonda{background:#fff;border-radius:9999px;padding:.25rem;object-fit:contain}
+
+.group:focus{outline:2px solid var(--color-primary);outline-offset:2px}
+
+/* Nossa Jornada: a legenda aparece ao passar o mouse ou focar com o teclado */
+.legenda-jornada{opacity:0;transform:translateY(.75rem);transition:opacity .3s,transform .3s}
+.group:hover .legenda-jornada,.group:focus .legenda-jornada,.group:focus-within .legenda-jornada{opacity:1;transform:none}
+@media (hover:none){.legenda-jornada{opacity:1;transform:none}}
+
+/* Quem prefere menos movimento não leva animação */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

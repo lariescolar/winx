@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="desagua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título da Página | Deságua ZN</title>
+  <meta name="description" content="Descrição curta desta página.">
+  <meta name="theme-color" content="#0b4f96">
+  <!-- Aplica tema, contraste e tamanho da letra ANTES de a página aparecer (evita "piscar") -->
+  <script>(function(){try{var t=localStorage.getItem('tema'),c=localStorage.getItem('contraste')==='sim',f=Number(localStorage.getItem('tamanhoLetra'))||100,d=document.documentElement;if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}d.setAttribute('data-theme',c?'desagua-contraste':(t==='claro'?'desagua':'desagua-escuro'));d.style.fontSize=f+'%'}catch(e){}})();</script>
+  <link rel="icon" href="assets/img/index/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- DaisyUI (componentes) + Tailwind (utilitários), ambos por CDN: não precisa instalar nada -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Nossos temas azuis (cores da logo) -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+</head>
+<body class="min-h-screen">
+
+<!-- Tudo dentro de #app é controlado pelo Vue. Os componentes (menu, rodapé...) estão em assets/js/app.js -->
+<div id="app" v-cloak>
+
+  <site-navbar ativo="nenhum"></site-navbar>
+
+  <!-- ===== BANNER: troque título, destaque, frase e botão. Para trocar a imagem da direita, use <template #emblema> ===== -->
+  <page-hero titulo="Título da" destaque="Página">
+    <p>Uma frase curta explicando do que trata esta página.</p>
+    <a href="#secao-1" class="btn btn-primary">Saiba mais</a>
+  </page-hero>
+
+  <!-- ===== FAIXA DE ALERTA: troque o texto ===== -->
+  <faixa-alerta>Mensagem curta de alerta ou destaque desta página</faixa-alerta>
+
+  <main id="conteudo">
+    <!-- ===== SEÇÃO 1: texto ===== -->
+    <secao id="secao-1" titulo="Título da Seção 1" subtitulo="Subtítulo curto da seção">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <p>Escreva aqui o texto da seção. Aprofunde o tema com suas palavras.</p>
+        <p class="rounded-box border-l-4 border-secondary bg-base-200 p-4 italic">Uma frase importante em destaque.</p>
+      </div>
+    </secao>
+
+    <!-- ===== SEÇÃO 2: cards repetidos com v-for (os dados ficam no script, lá embaixo) ===== -->
+    <secao alt titulo="Título da Seção 2" subtitulo="Subtítulo curto da seção">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="c in cards" :key="c.titulo" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge font-bold" :class="c.badge">{{ c.etiqueta }}</span>
+            <h3 class="card-title text-primary">{{ c.titulo }}</h3>
+            <p class="texto-suave text-sm">{{ c.texto }}</p>
+          </div>
+        </article>
+      </div>
+    </secao>
+
+    <!-- ===== SEÇÃO 3: fotos (sempre com alt!) ===== -->
+    <secao titulo="Título da Seção 3" subtitulo="Subtítulo curto da seção">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Troque a div por: <img src="assets/img/sua-pagina/foto1.jpg" alt="Descrição da foto" class="aspect-[4/3] w-full object-cover"> -->
+        <figure v-for="n in 3" :key="n" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+          <div class="banner-agua grid aspect-[4/3] place-items-center texto-suave">📷 foto {{ n }}</div>
+          <figcaption class="p-3 text-sm texto-suave">Legenda da foto {{ n }}</figcaption>
+        </figure>
+      </div>
+    </secao>
+
+    <!-- ===== SEÇÃO 4: conclusão e fontes ===== -->
+    <secao alt titulo="Título da Seção 4" subtitulo="Conclusão e fontes">
+      <p class="mx-auto max-w-3xl">Texto de fechamento da página.</p>
+      <ul class="mx-auto mt-4 max-w-3xl list-disc pl-5 text-sm texto-suave">
+        <li>Fonte 1: nome do site ou livro, ano.</li>
+        <li>Fonte 2: nome do site ou livro, ano.</li>
+      </ul>
+    </secao>
+    <!-- Para mais seções: copie um bloco <secao> e alterne com/sem a palavra "alt" -->
+  </main>
+
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+</div>
+
+<noscript><p class="p-6 text-center">Este site precisa de JavaScript ligado para funcionar.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+// Os dados da página ficam aqui. O Vue repete os cards com v-for.
+criarApp({
+  data() {
+    return {
+      cards: [
+        { etiqueta: "ETIQUETA", badge: "badge-primary",   titulo: "Card 1", texto: "Texto curto do card." },
+        { etiqueta: "ETIQUETA", badge: "badge-secondary", titulo: "Card 2", texto: "Texto curto do card." },
+        { etiqueta: "ETIQUETA", badge: "badge-accent",    titulo: "Card 3", texto: "Texto curto do card." },
+      ],
+    };
+  },
+}).mount("#app");
+</script>
+</body>
+</html>

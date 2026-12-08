@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="desagua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campanha | Deságua ZN</title>
+  <meta name="description" content="Campanha de marketing social sobre descarte correto de resíduos e prevenção de transtornos causados pelas chuvas.">
+  <meta name="theme-color" content="#0b4f96">
+
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('tema'),
+        c = localStorage.getItem('contraste') === 'sim',
+        f = Number(localStorage.getItem('tamanhoLetra')) || 100,
+        d = document.documentElement;
+
+        if (!t) {
+          t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+        }
+
+        d.setAttribute('data-theme', c ? 'desagua-contraste' : (t === 'claro' ? 'desagua' : 'desagua-escuro'));
+        d.style.fontSize = f + '%';
+      } catch(e){}
+    })();
+  </script>
+
+  <link rel="icon" href="assets/img/index/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tema.css">
+</head>
+
+<body class="min-h-screen">
+
+<div id="app" v-cloak>
+
+  <site-navbar ativo="campanha"></site-navbar>
+
+  <page-hero titulo="Campanha" destaque="de Conscientização">
+    <p>Marketing social para moradores e comerciantes da Zona Norte: descarte correto, comunicação de problemas e cuidado durante as chuvas.</p>
+    <a href="#participar" class="btn btn-primary">Quero participar</a>
+  </page-hero>
+
+  <faixa-alerta>
+    ♻️ Lixo na rua agrava o alagamento — mas não é a causa de todos eles. A campanha explica essa diferença.
+  </faixa-alerta>
+
+  <main id="conteudo">
+
+    <!-- OBJETIVO DA CAMPANHA -->
+    <secao id="objetivo" titulo="Objetivo da campanha" subtitulo="Por que ela existe.">
+      <div class="mx-auto max-w-3xl space-y-4">
+
+        <p>
+          A campanha é uma ação de marketing social feita para moradores e comerciantes da Zona Norte. Ela quer incentivar o descarte correto de resíduos, mostrar como comunicar problemas aos canais certos e orientar sobre o cuidado durante as chuvas.
+        </p>
+
+        <p class="rounded-box border-l-4 border-secondary bg-base-200 p-4 italic">
+          Nossa meta é conscientizar moradores e comerciantes da Zona Norte sobre o descarte correto de resíduos, incentivando atitudes sustentáveis e prevenindo problemas causados pelo lixo durante as chuvas.
+        </p>
+
+      </div>
+    </secao>
+
+    <!-- AÇÕES -->
+    <secao alt id="acoes" titulo="O que a campanha vai fazer" subtitulo="Linguagem acessível e identidade visual própria, nas cores da nossa logo.">
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <article v-for="a in acoes" :key="a.nome" class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-3xl" aria-hidden="true">{{ a.icone }}</span>
+            <h3 class="card-title text-primary">{{ a.nome }}</h3>
+            <p class="texto-suave text-sm">{{ a.texto }}</p>
+          </div>
+        </article>
+
+      </div>
+    </secao>
+
+    <!-- CARTAZES E FOTOS -->
+    <secao id="cartazes" titulo="Cartazes e artes do Comércio" subtitulo="Materiais criados pela turma de Comércio.">
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <figure v-for="f in materiais" :key="f.src" class="overflow-hidden rounded-box border border-base-300 bg-base-100">
+
+          <img
+            :src="f.src"
+            :alt="f.alt"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          >
+
+          <figcaption class="p-3 text-sm texto-suave">
+            {{ f.legenda }}
+          </figcaption>
+
+        </figure>
+
+      </div>
+    </secao>
+
+    <!-- MENSAGENS-CHAVE -->
+    <secao alt titulo="Mensagens-chave">
+
+      <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
+
+        <div v-for="m in mensagens" :key="m.titulo" class="rounded-box border border-secondary bg-base-200 p-5 text-center">
+
+          <h3 class="font-extrabold text-primary">
+            {{ m.titulo }}
+          </h3>
+
+          <p class="mt-1 text-sm texto-suave">
+            {{ m.texto }}
+          </p>
+
+        </div>
+
+      </div>
+    </secao>
+
+    <!-- SLOGANS E REDES SOCIAIS -->
+    <secao id="slogans" titulo="Slogans e redes sociais" subtitulo="Frases da campanha e onde acompanhar.">
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- SLOGANS -->
+        <article v-for="s in slogans" :key="s" class="card border border-base-300 bg-base-100 shadow-sm">
+
+          <div class="card-body">
+            <p class="text-lg font-bold text-primary">
+              “{{ s }}”
+            </p>
+          </div>
+
+        </article>
+
+        <!-- REDES SOCIAIS E QR CODE -->
+        <article class="card border border-base-300 bg-base-100 shadow-sm">
+
+          <div class="card-body items-center text-center">
+
+            <span class="badge badge-secondary font-bold">
+              REDES SOCIAIS
+            </span>
+
+            <h3 class="card-title text-primary">
+              Siga e compartilhe!
+            </h3>
+
+            <p class="texto-suave text-sm">
+              Acompanhe o Deságua ZN no Instagram.
+            </p>
+
+            <a
+              href="https://www.instagram.com/desaguazn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Acessar Instagram do Deságua ZN"
+            >
+
+              <img
+                src="assets/img/ft/qrcode.png"
+                alt="QR Code do Instagram Deságua ZN"
+                class="mx-auto w-48 rounded-box"
+                loading="lazy"
+              >
+
+            </a>
+
+            <p class="font-bold text-primary">
+              @DESAGUAZN
+            </p>
+
+            <p class="texto-suave text-sm">
+              #DesaguaZN
+            </p>
+
+          </div>
+        </article>
+
+      </div>
+    </secao>
+
+    <!-- COMO PARTICIPAR -->
+    <secao alt id="participar" titulo="Como participar" subtitulo="Qualquer pessoa pode ajudar.">
+
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <li v-for="(p, i) in passos" :key="p.titulo" class="card border border-base-300 bg-base-100 text-center shadow-sm">
+
+          <div class="card-body items-center">
+
+            <span class="text-4xl" aria-hidden="true">
+              {{ p.icone }}
+            </span>
+
+            <span class="badge badge-primary font-bold">
+              Passo {{ i + 1 }}
+            </span>
+
+            <h3 class="card-title text-primary text-base">
+              {{ p.titulo }}
+            </h3>
+
+            <p class="texto-suave text-sm">
+              {{ p.texto }}
+            </p>
+
+          </div>
+        </li>
+
+      </ol>
+
+      <p class="mt-6 text-center">
+        <a href="robo-coletor.html" class="btn btn-primary">
+          Conhecer o Robô Coletor →
+        </a>
+      </p>
+
+    </secao>
+
+  </main>
+
+  <site-footer></site-footer>
+  <acess-flutuantes></acess-flutuantes>
+
+</div>
+
+<noscript>
+  <p class="p-6 text-center">
+    Este site precisa de JavaScript ligado para funcionar.
+  </p>
+</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+criarApp({
+
+  data() {
+    return {
+
+      // AÇÕES DA CAMPANHA
+      acoes: [
+        {
+          icone: "🪧",
+          nome: "Cartazes e panfletos",
+          texto: "Material simples para colar e distribuir nas lojas, escolas e associações."
+        },
+        {
+          icone: "🎬",
+          nome: "Vídeos curtos",
+          texto: "Conteúdo rápido para redes sociais, mostrando o caminho do lixo até o bueiro."
+        },
+        {
+          icone: "📱",
+          nome: "Redes sociais",
+          texto: "Publicações com linguagem acessível e a identidade visual do projeto."
+        },
+        {
+          icone: "🔳",
+          nome: "QR Codes",
+          texto: "Levam direto ao site e ao mapa colaborativo para registrar ocorrências."
+        },
+        {
+          icone: "🏪",
+          nome: "Visitas ao comércio",
+          texto: "Conversa com comerciantes parceiros sobre divulgação e descarte correto."
+        },
+        {
+          icone: "🏫",
+          nome: "Escolas e associações",
+          texto: "Mobilização de quem já tem contato com a comunidade para espalhar os materiais."
+        }
+      ],
+
+      // FOTOS DA CAMPANHA
+      materiais: [
+        {
+          src: "assets/img/ft/foto1.jpeg",
+          alt: "Primeira foto da campanha Deságua ZN",
+          legenda: "Campanha"
+        },
+        {
+          src: "assets/img/ft/foto2.jpeg",
+          alt: "Segunda foto da campanha Deságua ZN",
+          legenda: "Ações de conscientização"
+        },
+        {
+          src: "assets/img/ft/foto3.jpeg",
+          alt: "Terceira foto da campanha Deságua ZN",
+          legenda: "Divulgação do projeto"
+        }
+      ],
+
+      // MENSAGENS PRINCIPAIS
+      mensagens: [
+        {
+          titulo: "Descarte certo",
+          texto: "Lixo no lugar e no horário certos."
+        },
+        {
+          titulo: "Avise quem pode resolver",
+          texto: "Comunique bueiros entupidos e alagamentos aos canais oficiais."
+        },
+        {
+          titulo: "Cuide-se na chuva",
+          texto: "Não atravesse áreas alagadas."
+        }
+      ],
+
+      // SLOGANS
+      slogans: [
+        "Água limpa, cidade consciente. O cuidado começa com você!",
+        "Não deixe o lixo virar problema. Faça sua parte pelo Deságua ZN!"
+      ],
+
+      // PASSOS PARA PARTICIPAR
+      passos: [
+        {
+          icone: "👀",
+          titulo: "Conheça",
+          texto: "Veja os cartazes e as mensagens da campanha."
+        },
+        {
+          icone: "📲",
+          titulo: "Divulgue",
+          texto: "Compartilhe as artes nas redes com a hashtag."
+        },
+        {
+          icone: "🗺️",
+          titulo: "Registre",
+          texto: "Use o QR Code para marcar problemas no mapa colaborativo."
+        },
+        {
+          icone: "🏪",
+          titulo: "Apoie",
+          texto: "Comerciantes podem colar os cartazes e orientar os clientes."
+        }
+      ]
+
+    };
+  }
+
+}).mount("#app");
+</script>
+
+</body>
+</html>
