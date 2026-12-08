@@ -31,7 +31,7 @@
     </div>
   </page-hero>
 
-  <faixa-alerta>⚠️ Lixo na rua entope bueiros — e bueiro entupido é alagamento na certa.</faixa-alerta>
+  <faixa-alerta>Lixo na rua entope bueiros — e bueiro entupido é alagamento na certa.</faixa-alerta>
 
   <main id="conteudo">
 
@@ -66,20 +66,8 @@
       </div>
     </secao>
 
-    <!-- 3. NÚMEROS — TROQUE os valores em "numeros" pelos dados reais da pesquisa -->
-    <secao titulo="O problema em números" subtitulo="Valores de exemplo — substituam pelos dados da pesquisa de vocês, citando a fonte.">
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div v-for="n in numeros" :key="n.texto" class="card border border-base-300 bg-base-200 text-center">
-          <div class="card-body items-center p-6">
-            <strong class="text-4xl font-extrabold text-primary"><contador :alvo="n.valor" :sufixo="n.sufixo"></contador></strong>
-            <span class="texto-suave text-sm">{{ n.texto }}</span>
-          </div>
-        </div>
-      </div>
-    </secao>
-
     <!-- 4. COMO FUNCIONA A ALIANÇA -->
-    <secao alt titulo="Como funciona a Aliança?">
+    <secao titulo="Como funciona a Aliança?">
       <p class="mx-auto -mt-6 mb-10 max-w-2xl text-center texto-suave">Duas turmas, um objetivo: a <b>tecnologia</b> mostra onde está o problema e o <b>comércio</b> leva a solução até a comunidade.</p>
       <div class="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-2">
         <!-- Troque por <img src="assets/img/index/alianca.png" alt="Ilustração da aliança"> -->
@@ -106,7 +94,7 @@
     </secao>
 
     <!-- 5. DIRETRIZES DO MAPA -->
-    <secao titulo="Diretrizes de uso do mapa">
+    <secao alt titulo="Diretrizes de uso do mapa">
       <div class="mx-auto grid max-w-3xl gap-4">
         <div role="alert" class="alert alert-success alert-soft items-start">
           <ul class="space-y-1 text-sm">
@@ -124,7 +112,7 @@
     </secao>
 
     <!-- 6. PERGUNTAS FREQUENTES (baseadas no documento da proposta) -->
-    <secao alt titulo="Perguntas frequentes">
+    <secao titulo="Perguntas frequentes">
       <div class="mx-auto max-w-3xl space-y-2">
         <div v-for="f in faq" :key="f.pergunta" class="collapse collapse-arrow border border-base-300 bg-base-100">
           <input type="radio" name="faq" :aria-label="f.pergunta">
@@ -135,7 +123,7 @@
     </secao>
 
     <!-- 7. CHAMADA FINAL -->
-    <secao>
+    <secao alt>
       <div class="banner-agua rounded-3xl border border-secondary px-6 py-12 text-center">
         <h2 class="text-2xl font-extrabold lg:text-3xl">Viu a rua alagar? Avise a gente.</h2>
         <p class="mx-auto mt-2 max-w-xl texto-suave">Cada registro ajuda a mostrar onde a Zona Norte mais precisa de atenção.</p>
@@ -175,13 +163,6 @@ criarApp({
         { icone: "💡", titulo: "Soluções",             texto: "O que cabe ao Estado, à população e ao projeto para reduzir os alagamentos.", href: "solucoes.html", link: "Ver soluções" },
         { icone: "📢", titulo: "Campanha",             texto: "Cartazes, ações e parcerias com o comércio local para espalhar a mensagem.", href: "campanha.html", link: "Ver campanha" },
         { icone: "👥", titulo: "Equipe",               texto: "Conheça as guildas Geo-Lufa e Distrito Titã, que fazem este projeto acontecer.", href: "equipe.html", link: "Quem somos" },
-      ],
-      // Valores de exemplo (00). Troque pelos dados reais da pesquisa.
-      numeros: [
-        { valor: 0, sufixo: "",  texto: "pontos de alagamento mapeados" },
-        { valor: 0, sufixo: "",  texto: "moradores entrevistados" },
-        { valor: 0, sufixo: "%", texto: "já tiveram prejuízo com a chuva" },
-        { valor: 0, sufixo: "",  texto: "comércios parceiros" },
       ],
       passos: [
         { titulo: "Morador registra",  texto: "Marca no mapa onde a rua alagou." },
